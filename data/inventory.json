@@ -1,59 +1,125 @@
 {
   "sourceRepo": "metamask-mobile",
   "sourcePath": "/private/tmp/metamask-mobile-scan/app",
-  "scannedAt": "2026-08-26T23:25:41",
+  "scannedAt": "2026-11-13T02:15:44",
   "summary": {
-    "componentLibraryToastFiles": 74,
-    "componentLibraryToastCalls": 101,
+    "componentLibraryToastFiles": 70,
+    "componentLibraryToastCalls": 116,
     "componentLibraryByArea": {
-      "UI/Card": 13,
-      "UI/Predict": 10,
-      "UI/Perps": 6,
-      "UI/Rewards": 4,
+      "UI/Card": 17,
+      "UI/Predict": 9,
+      "UI/Perps": 7,
       "UI/QuickBuy": 4,
+      "Views/SocialLeaderboard": 4,
+      "UI/Rewards": 3,
+      "Views/Mfa": 3,
       "Views/confirmations": 3,
-      "UI/HardwareWallet": 3,
       "Nav/App": 3,
-      "UI/Ramp": 2,
-      "Views/MultichainAccounts": 2,
+      "UI/Bridge": 2,
       "Nav/Main": 2,
-      "Views/Notifications": 2,
-      "Views/SocialLeaderboard": 2,
-      "UI/Earn": 1,
+      "Views/Wallet": 2,
+      "UI/SocialFeed": 1,
+      "Views/ProSubscription": 1,
       "UI/MarketInsights": 1,
-      "UI/Money": 1,
+      "UI/PredictNext": 1,
       "UI/QRHardware": 1,
-      "UI/Transactions": 1,
-      "Views/ActivityList": 1,
-      "Views/AddressQRCode": 1,
       "Views/Browser": 1,
-      "Views/ImportFromSecretRecoveryPhrase": 1,
-      "Views/ImportNewSecretRecoveryPhrase": 1,
-      "Views/QRAccountDisplay": 1,
       "Views/ReturnToAppNotification": 1,
-      "Views/RevealPrivateCredential": 1,
-      "Views/UnifiedTransactionsView": 1,
-      "Views/Wallet": 1,
+      "Views/SocialProfile": 1,
       "hooks/useNetworkConnectionBanner": 1,
       "Views/Root": 1,
       "util": 1
     },
     "baseNotificationConsumerFiles": 4,
-    "baseNotificationProducerFiles": 15,
-    "baseNotificationProducerCalls": 23,
-    "mmdsToastFiles": 11,
-    "mmdsToastCalls": 15,
+    "baseNotificationProducerFiles": 16,
+    "baseNotificationProducerCalls": 24,
+    "mmdsToastFiles": 35,
+    "mmdsToastCalls": 43,
     "mmdsByArea": {
-      "UI/Assets": 3,
-      "Views/MultichainAccounts": 3,
+      "Views/MultichainAccounts": 5,
+      "UI/Assets": 4,
+      "UI/Ramp": 2,
+      "UI/Bridge": 2,
+      "Views/Notifications": 2,
+      "Views/Settings": 2,
+      "UI/Predict": 1,
       "Views/AddAsset": 1,
       "UI/AssetOverview": 1,
       "UI/CollectibleDetectionModal": 1,
+      "UI/Earn": 1,
+      "UI/HardwareWallet": 1,
+      "UI/Money": 1,
       "UI/TokenDetails": 1,
+      "UI/Transactions": 1,
+      "Views/ActivityList": 1,
+      "Views/AddressQRCode": 1,
+      "Views/ImportFromSecretRecoveryPhrase": 1,
+      "Views/ImportNewSecretRecoveryPhrase": 1,
+      "Views/ManageAccounts": 1,
+      "Views/QRAccountDisplay": 1,
+      "Views/RevealPrivateCredential": 1,
+      "hooks/useBasicFunctionalityConsolidation.tsx": 1,
       "Nav/App": 1
     }
   },
   "componentLibraryToasts": [
+    {
+      "file": "app/components/UI/Perps/Views/PerpsOrderView/PerpsOrderView.tsx",
+      "area": "UI/Perps",
+      "role": "consumer",
+      "via": "ToastService",
+      "callCount": 9,
+      "calls": [
+        {
+          "line": 1381,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 1427,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 1569,
+          "code": "showToast(PerpsToastOptions.formValidation.orderForm.limitPriceRequired);",
+          "hint": ""
+        },
+        {
+          "line": 1912,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 1928,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 1980,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 2223,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 2258,
+          "code": "showToast(",
+          "hint": ""
+        },
+        {
+          "line": 3487,
+          "code": "showToast(revertToast);",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/perps"
+      ]
+    },
     {
       "file": "app/components/UI/Rewards/hooks/useRewardsNotificationsNudge.ts",
       "area": "UI/Rewards",
@@ -102,6 +168,43 @@
       ]
     },
     {
+      "file": "app/components/UI/Perps/hooks/usePerpsOrderDepositTracking.ts",
+      "area": "UI/Perps",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 5,
+      "calls": [
+        {
+          "line": 67,
+          "code": "showToast({",
+          "hint": ""
+        },
+        {
+          "line": 130,
+          "code": "showToast(PerpsToastOptions.accountManagement.deposit.tradeCanceled);",
+          "hint": ""
+        },
+        {
+          "line": 140,
+          "code": "showToast({",
+          "hint": ""
+        },
+        {
+          "line": 174,
+          "code": "showToast(PerpsToastOptions.accountManagement.deposit.orderNotPlaced);",
+          "hint": ""
+        },
+        {
+          "line": 222,
+          "code": "showToast(PerpsToastOptions.accountManagement.deposit.error);",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/perps"
+      ]
+    },
+    {
       "file": "app/components/UI/Predict/hooks/usePredictToastRegistrations.tsx",
       "area": "UI/Predict",
       "role": "bridge",
@@ -124,82 +227,18 @@
           "hint": "\\n"
         },
         {
-          "line": 394,
+          "line": 383,
           "code": "showToast({",
           "hint": ""
         },
         {
-          "line": 421,
+          "line": 410,
           "code": "showToast({",
           "hint": "\\n"
         }
       ],
       "codeowners": [
         "@MetaMask/predict"
-      ]
-    },
-    {
-      "file": "app/components/UI/Card/Views/CardHome/hooks/useCardHomeActions.ts",
-      "area": "UI/Card",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 4,
-      "calls": [
-        {
-          "line": 103,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        },
-        {
-          "line": 202,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        },
-        {
-          "line": 216,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        },
-        {
-          "line": 378,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/card"
-      ]
-    },
-    {
-      "file": "app/components/UI/Perps/hooks/usePerpsOrderDepositTracking.ts",
-      "area": "UI/Perps",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 4,
-      "calls": [
-        {
-          "line": 40,
-          "code": "showToast({",
-          "hint": ""
-        },
-        {
-          "line": 83,
-          "code": "showToast(PerpsToastOptions.accountManagement.deposit.tradeCanceled);",
-          "hint": ""
-        },
-        {
-          "line": 93,
-          "code": "showToast({",
-          "hint": ""
-        },
-        {
-          "line": 112,
-          "code": "showToast(PerpsToastOptions.accountManagement.deposit.error);",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/perps"
       ]
     },
     {
@@ -210,17 +249,17 @@
       "callCount": 3,
       "calls": [
         {
-          "line": 281,
+          "line": 408,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 309,
+          "line": 436,
           "code": "toastRef.current.showToast({",
           "hint": ""
         },
         {
-          "line": 323,
+          "line": 450,
           "code": "toastRef.current.showToast({",
           "hint": ""
         }
@@ -230,24 +269,24 @@
       ]
     },
     {
-      "file": "app/components/UI/Card/Views/RedeemWallet/RedeemWallet.tsx",
+      "file": "app/components/UI/Card/components/ImmersveRevokeAllowanceSheet/ImmersveRevokeAllowanceSheet.tsx",
       "area": "UI/Card",
       "role": "consumer",
       "via": "import",
       "callCount": 3,
       "calls": [
         {
-          "line": 214,
+          "line": 69,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 227,
+          "line": 90,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 239,
+          "line": 113,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -264,17 +303,17 @@
       "callCount": 3,
       "calls": [
         {
-          "line": 217,
+          "line": 369,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 239,
+          "line": 391,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 263,
+          "line": 415,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -318,17 +357,17 @@
       "callCount": 3,
       "calls": [
         {
-          "line": 111,
+          "line": 148,
           "code": "toastRef?.current?.showToast({",
           "hint": "\\n"
         },
         {
-          "line": 150,
+          "line": 187,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 213,
+          "line": 251,
           "code": "toastRef?.current?.showToast({",
           "hint": "\\n"
         }
@@ -336,6 +375,85 @@
       "codeowners": [
         "@MetaMask/predict"
       ]
+    },
+    {
+      "file": "app/components/UI/SocialFeed/hooks/useSocialModerationActions.ts",
+      "area": "UI/SocialFeed",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 3,
+      "calls": [
+        {
+          "line": 66,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 86,
+          "code": "showToast(confirmation);",
+          "hint": ""
+        },
+        {
+          "line": 100,
+          "code": "showToast(",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/social-ai"
+      ]
+    },
+    {
+      "file": "app/components/Views/Mfa/MfaMethodDetails/MfaMethodDetails.tsx",
+      "area": "Views/Mfa",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 3,
+      "calls": [
+        {
+          "line": 158,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 180,
+          "code": "showToast(strings(copy.removed), true);",
+          "hint": ""
+        },
+        {
+          "line": 185,
+          "code": "showToast(strings('mfa.settings.remove_failed'), false);",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/accounts-engineers"
+      ]
+    },
+    {
+      "file": "app/components/Views/ProSubscription/hooks/useProSubscriptionPaymentToasts.tsx",
+      "area": "Views/ProSubscription",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 3,
+      "calls": [
+        {
+          "line": 103,
+          "code": "toastRef?.current?.showToast(toastOptions as ToastOptions);",
+          "hint": ""
+        },
+        {
+          "line": 110,
+          "code": "showToast({",
+          "hint": ""
+        },
+        {
+          "line": 133,
+          "code": "showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": []
     },
     {
       "file": "app/components/Views/confirmations/components/modals/mm-pay-debug-modal/mm-pay-debug-modal.tsx",
@@ -365,19 +483,85 @@
       ]
     },
     {
-      "file": "app/components/UI/Card/Views/CardHome/hooks/useCardProvisioning.ts",
+      "file": "app/components/UI/Bridge/components/RecurringConfirmOrderSheet/RecurringConfirmOrderSheet.utils.ts",
+      "area": "UI/Bridge",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 11,
+          "code": "ToastService.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 28,
+          "code": "ToastService.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/swaps-engineers"
+      ]
+    },
+    {
+      "file": "app/components/UI/Card/Views/CardHome/hooks/useCardHomeActions.ts",
       "area": "UI/Card",
       "role": "consumer",
       "via": "import",
       "callCount": 2,
       "calls": [
         {
-          "line": 69,
+          "line": 107,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 84,
+          "line": 211,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/card"
+      ]
+    },
+    {
+      "file": "app/components/UI/Card/Views/CardHome/hooks/useCardWalletProvisioning.tsx",
+      "area": "UI/Card",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 102,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 127,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/card"
+      ]
+    },
+    {
+      "file": "app/components/UI/Card/Views/RedeemWallet/RedeemWallet.tsx",
+      "area": "UI/Card",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 249,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 262,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -394,14 +578,36 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 165,
+          "line": 168,
           "code": "toastRef?.current?.showToast({",
           "hint": "card.asset_selection.update_success"
         },
         {
-          "line": 175,
+          "line": 178,
           "code": "toastRef?.current?.showToast({",
           "hint": "card.asset_selection.update_error"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/card"
+      ]
+    },
+    {
+      "file": "app/components/UI/Card/hooks/useRevealCardDetails.ts",
+      "area": "UI/Card",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 76,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 90,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
         }
       ],
       "codeowners": [
@@ -416,12 +622,12 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 619,
+          "line": 621,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 632,
+          "line": 634,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -438,12 +644,12 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 132,
+          "line": 135,
           "code": "showToast(toastConfig);",
           "hint": ""
         },
         {
-          "line": 155,
+          "line": 158,
           "code": "showToast(toastConfig);",
           "hint": ""
         }
@@ -465,31 +671,9 @@
           "hint": ""
         },
         {
-          "line": 109,
+          "line": 120,
           "code": "toastRef?.current?.showToast({",
           "hint": "\\n"
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
-      "file": "app/components/UI/Predict/hooks/usePredictDeposit.ts",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 2,
-      "calls": [
-        {
-          "line": 72,
-          "code": "toastRef?.current?.showToast(",
-          "hint": ""
-        },
-        {
-          "line": 79,
-          "code": "toastRef?.current?.showToast(",
-          "hint": ""
         }
       ],
       "codeowners": [
@@ -504,40 +688,40 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 1537,
+          "line": 1843,
           "code": "toastRef?.current?.showToast(",
           "hint": ""
         },
         {
-          "line": 1610,
+          "line": 1985,
           "code": "toastRef?.current?.showToast(",
           "hint": ""
         }
       ],
       "codeowners": [
-        "@MetaMask/social-ai"
+        "@MetaMask/swaps-engineers"
       ]
     },
     {
-      "file": "app/components/UI/Ramp/Views/Modals/SettingsModal/SettingsModal.tsx",
-      "area": "UI/Ramp",
-      "role": "consumer",
+      "file": "app/components/UI/QuickBuy/resolveQuickBuyTerminalToast.ts",
+      "area": "UI/QuickBuy",
+      "role": "options",
       "via": "import",
       "callCount": 2,
       "calls": [
         {
-          "line": 164,
-          "code": "toastRef?.current?.showToast({",
+          "line": 218,
+          "code": "showToast(",
           "hint": ""
         },
         {
-          "line": 180,
-          "code": "toastRef?.current?.showToast({",
+          "line": 226,
+          "code": "showToast(",
           "hint": ""
         }
       ],
       "codeowners": [
-        "@MetaMask/money-movement"
+        "@MetaMask/swaps-engineers"
       ]
     },
     {
@@ -548,12 +732,12 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 138,
+          "line": 144,
           "code": "showToast(",
           "hint": "rewards.campaign_outcome_toast.winner.title"
         },
         {
-          "line": 151,
+          "line": 157,
           "code": "showToast(",
           "hint": "rewards.campaign_outcome_toast.non_winner.title"
         }
@@ -563,25 +747,47 @@
       ]
     },
     {
-      "file": "app/components/Views/MultichainAccounts/MultichainAccountPermissions/MultichainAccountPermissions.tsx",
-      "area": "Views/MultichainAccounts",
+      "file": "app/components/Views/SocialLeaderboard/SocialPostComposerView/SocialPostComposerView.tsx",
+      "area": "Views/SocialLeaderboard",
       "role": "consumer",
       "via": "import",
       "callCount": 2,
       "calls": [
         {
-          "line": 207,
+          "line": 671,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 273,
+          "line": 712,
           "code": "toastRef?.current?.showToast({",
-          "hint": "toast.disconnected_all"
+          "hint": ""
         }
       ],
       "codeowners": [
-        "@MetaMask/accounts-engineers"
+        "@MetaMask/social-ai"
+      ]
+    },
+    {
+      "file": "app/components/Views/SocialLeaderboard/hooks/useOpenSocialPostComposer.ts",
+      "area": "Views/SocialLeaderboard",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 83,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        },
+        {
+          "line": 100,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/social-ai"
       ]
     },
     {
@@ -592,12 +798,14 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 307,
+          "line": 305,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
       ],
-      "codeowners": []
+      "codeowners": [
+        "@MetaMask/mobile-platform"
+      ]
     },
     {
       "file": "app/components/Nav/Main/utils.ts",
@@ -615,6 +823,23 @@
       "codeowners": []
     },
     {
+      "file": "app/components/UI/Bridge/utils/showGenericErrorToast.ts",
+      "area": "UI/Bridge",
+      "role": "options",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 8,
+          "code": "ToastService.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/swaps-engineers"
+      ]
+    },
+    {
       "file": "app/components/UI/Card/Views/CardReportTransaction/CardReportTransaction.tsx",
       "area": "UI/Card",
       "role": "consumer",
@@ -622,7 +847,24 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 97,
+          "line": 99,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/card"
+      ]
+    },
+    {
+      "file": "app/components/UI/Card/Views/ContactDetails/ContactDetails.tsx",
+      "area": "UI/Card",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 299,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -656,7 +898,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 200,
+          "line": 202,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -683,6 +925,23 @@
       ]
     },
     {
+      "file": "app/components/UI/Card/hooks/useImmersveKycOutcome.tsx",
+      "area": "UI/Card",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 70,
+          "code": "toastRef?.current?.showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/card"
+      ]
+    },
+    {
       "file": "app/components/UI/Card/hooks/useImmersveOnboardingRouter.ts",
       "area": "UI/Card",
       "role": "consumer",
@@ -690,7 +949,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 120,
+          "line": 234,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -717,40 +976,6 @@
       ]
     },
     {
-      "file": "app/components/UI/Earn/hooks/useEarnToasts.tsx",
-      "area": "UI/Earn",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 168,
-          "code": "toastRef?.current?.showToast(toastOptions as ToastOptions);",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/earn"
-      ]
-    },
-    {
-      "file": "app/components/UI/HardwareWallet/Swaps/hwSwapSuccess.ts",
-      "area": "UI/HardwareWallet",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 35,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/accounts-engineers"
-      ]
-    },
-    {
       "file": "app/components/UI/MarketInsights/Views/MarketInsightsView/MarketInsightsView.tsx",
       "area": "UI/MarketInsights",
       "role": "consumer",
@@ -758,30 +983,13 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 515,
+          "line": 529,
           "code": "toastRef?.current?.showToast({",
           "hint": "market_insights.feedback_submitted"
         }
       ],
       "codeowners": [
         "@MetaMask/social-ai"
-      ]
-    },
-    {
-      "file": "app/components/UI/Money/hooks/useMoneyToasts.tsx",
-      "area": "UI/Money",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 226,
-          "code": "toastRef?.current?.showToast(toastOptions as ToastOptions);",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/earn"
       ]
     },
     {
@@ -826,7 +1034,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 377,
+          "line": 449,
           "code": "toastRef?.current?.showToast(toastOptions as ToastOptions);",
           "hint": ""
         }
@@ -843,9 +1051,26 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 435,
+          "line": 476,
           "code": "ToastService.showToast({",
           "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
+      "file": "app/components/UI/Predict/hooks/usePredictActionGuard.ts",
+      "area": "UI/Predict",
+      "role": "consumer",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 61,
+          "code": "toastRef?.current?.showToast({",
+          "hint": "\\n"
         }
       ],
       "codeowners": [
@@ -904,6 +1129,23 @@
       ]
     },
     {
+      "file": "app/components/UI/PredictNext/notifications/usePredictOrderToastRegistrations.ts",
+      "area": "UI/PredictNext",
+      "role": "bridge",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 90,
+          "code": "showToast({",
+          "hint": ""
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
       "file": "app/components/UI/QRHardware/QRSigningTransactionModal.tsx",
       "area": "UI/QRHardware",
       "role": "consumer",
@@ -917,57 +1159,6 @@
         }
       ],
       "codeowners": []
-    },
-    {
-      "file": "app/components/UI/QuickBuy/resolveQuickBuyTerminalToast.ts",
-      "area": "UI/QuickBuy",
-      "role": "options",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 86,
-          "code": "showToast(",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/social-ai"
-      ]
-    },
-    {
-      "file": "app/components/UI/Ramp/utils/v2OrderToast.ts",
-      "area": "UI/Ramp",
-      "role": "options",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 166,
-          "code": "ToastService.showToast(toastOptions);",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/money-movement"
-      ]
-    },
-    {
-      "file": "app/components/UI/Rewards/components/RewardsReferralCodeTag/RewardsReferralCodeTag.tsx",
-      "area": "UI/Rewards",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 37,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/rewards"
-      ]
     },
     {
       "file": "app/components/UI/Rewards/hooks/useRewardsToast.tsx",
@@ -987,55 +1178,6 @@
       ]
     },
     {
-      "file": "app/components/UI/Transactions/index.js",
-      "area": "UI/Transactions",
-      "role": "consumer",
-      "via": "ToastService",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 470,
-          "code": "ToastService.showToast(getTransactionUpdateErrorToastOptions(error));",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/mobile-core-ux"
-      ]
-    },
-    {
-      "file": "app/components/Views/ActivityList/useUnifiedTxActions.ts",
-      "area": "Views/ActivityList",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 116,
-          "code": "toastRef?.current?.showToast(",
-          "hint": ""
-        }
-      ],
-      "codeowners": []
-    },
-    {
-      "file": "app/components/Views/AddressQRCode/index.js",
-      "area": "Views/AddressQRCode",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 117,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/mobile-core-ux"
-      ]
-    },
-    {
       "file": "app/components/Views/Browser/index.js",
       "area": "Views/Browser",
       "role": "consumer",
@@ -1043,7 +1185,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 249,
+          "line": 247,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -1051,42 +1193,25 @@
       "codeowners": []
     },
     {
-      "file": "app/components/Views/ImportFromSecretRecoveryPhrase/index.tsx",
-      "area": "Views/ImportFromSecretRecoveryPhrase",
+      "file": "app/components/Views/Mfa/MfaPasskeys/MfaPasskeys.tsx",
+      "area": "Views/Mfa",
       "role": "consumer",
       "via": "import",
       "callCount": 1,
       "calls": [
         {
-          "line": 496,
+          "line": 53,
           "code": "toastRef?.current?.showToast({",
-          "hint": ""
+          "hint": "mfa.settings.passkey_added"
         }
       ],
       "codeowners": [
-        "@MetaMask/web3auth"
+        "@MetaMask/accounts-engineers"
       ]
     },
     {
-      "file": "app/components/Views/ImportNewSecretRecoveryPhrase/index.tsx",
-      "area": "Views/ImportNewSecretRecoveryPhrase",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 249,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/web3auth"
-      ]
-    },
-    {
-      "file": "app/components/Views/MultichainAccounts/MultichainAccountsConnectedList/MultichainAccountsConnectedList.tsx",
-      "area": "Views/MultichainAccounts",
+      "file": "app/components/Views/Mfa/MfaSettings/MfaSettings.tsx",
+      "area": "Views/Mfa",
       "role": "consumer",
       "via": "import",
       "callCount": 1,
@@ -1099,57 +1224,6 @@
       ],
       "codeowners": [
         "@MetaMask/accounts-engineers"
-      ]
-    },
-    {
-      "file": "app/components/Views/Notifications/Details/hooks/useCopyClipboard.ts",
-      "area": "Views/Notifications",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 34,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/engagement"
-      ]
-    },
-    {
-      "file": "app/components/Views/Notifications/PushNotificationOnboarding/index.tsx",
-      "area": "Views/Notifications",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 99,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/engagement"
-      ]
-    },
-    {
-      "file": "app/components/Views/QRAccountDisplay/QRAccountDisplay.tsx",
-      "area": "Views/QRAccountDisplay",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 60,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/mobile-core-ux"
       ]
     },
     {
@@ -1168,23 +1242,6 @@
       "codeowners": []
     },
     {
-      "file": "app/components/Views/RevealPrivateCredential/RevealPrivateCredential.tsx",
-      "area": "Views/RevealPrivateCredential",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 252,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/web3auth"
-      ]
-    },
-    {
       "file": "app/components/Views/SocialLeaderboard/Onboarding/SocialLeaderboardOnboarding.tsx",
       "area": "Views/SocialLeaderboard",
       "role": "consumer",
@@ -1192,7 +1249,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 680,
+          "line": 723,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -1209,7 +1266,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 224,
+          "line": 363,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -1219,21 +1276,36 @@
       ]
     },
     {
-      "file": "app/components/Views/UnifiedTransactionsView/useUnifiedTxActions.ts",
-      "area": "Views/UnifiedTransactionsView",
+      "file": "app/components/Views/SocialProfile/ManageProfile/ManageProfileXAccount.tsx",
+      "area": "Views/SocialProfile",
       "role": "consumer",
       "via": "import",
       "callCount": 1,
       "calls": [
         {
-          "line": 142,
-          "code": "toastRefStable.current?.current?.showToast(",
+          "line": 106,
+          "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
       ],
       "codeowners": [
-        "@MetaMask/mobile-core-ux"
+        "@MetaMask/accounts-engineers"
       ]
+    },
+    {
+      "file": "app/components/Views/Wallet/hooks/useArcUsageNoticeToast.ts",
+      "area": "Views/Wallet",
+      "role": "options",
+      "via": "import",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 40,
+          "code": "toast?.showToast({",
+          "hint": "arc_usage_notice.description"
+        }
+      ],
+      "codeowners": []
     },
     {
       "file": "app/components/Views/Wallet/index.tsx",
@@ -1243,7 +1315,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 648,
+          "line": 652,
           "code": "toast?.showToast({",
           "hint": ""
         }
@@ -1258,7 +1330,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 55,
+          "line": 44,
           "code": "toast.showToast({",
           "hint": ""
         }
@@ -1275,7 +1347,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 267,
+          "line": 317,
           "code": "toastRef?.current?.showToast(",
           "hint": ""
         }
@@ -1327,40 +1399,7 @@
       "codeowners": []
     },
     {
-      "file": "app/components/UI/HardwareWallet/Swaps/HwQrScanner.tsx",
-      "area": "UI/HardwareWallet",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 0,
-      "calls": [],
-      "codeowners": [
-        "@MetaMask/accounts-engineers"
-      ]
-    },
-    {
-      "file": "app/components/UI/HardwareWallet/Swaps/useHwSwapLifecycle.ts",
-      "area": "UI/HardwareWallet",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 0,
-      "calls": [],
-      "codeowners": [
-        "@MetaMask/accounts-engineers"
-      ]
-    },
-    {
       "file": "app/components/UI/Predict/hooks/usePredictShare.utils.tsx",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 0,
-      "calls": [],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
-      "file": "app/components/UI/Predict/utils/predictErrorHandler.ts",
       "area": "UI/Predict",
       "role": "consumer",
       "via": "import",
@@ -1378,7 +1417,7 @@
       "callCount": 0,
       "calls": [],
       "codeowners": [
-        "@MetaMask/social-ai"
+        "@MetaMask/swaps-engineers"
       ]
     },
     {
@@ -1389,7 +1428,7 @@
       "callCount": 0,
       "calls": [],
       "codeowners": [
-        "@MetaMask/social-ai"
+        "@MetaMask/swaps-engineers"
       ]
     },
     {
@@ -1440,11 +1479,11 @@
       "area": "UI/Notification",
       "usages": [
         {
-          "line": 16,
+          "line": 11,
           "code": "import BaseNotification from '../../../../component-library/components-temp/BaseNotification';"
         },
         {
-          "line": 282,
+          "line": 162,
           "code": "<BaseNotification"
         }
       ],
@@ -1467,11 +1506,11 @@
       "area": "Views/Onboarding",
       "usages": [
         {
-          "line": 26,
+          "line": 24,
           "code": "import BaseNotification from '../../../component-library/components-temp/BaseNotification';"
         },
         {
-          "line": 1349,
+          "line": 1404,
           "code": "<BaseNotification"
         }
       ],
@@ -1503,7 +1542,9 @@
           "code": "showSimpleNotification: (args) => dispatch(showSimpleNotification(args)),"
         }
       ],
-      "codeowners": []
+      "codeowners": [
+        "@MetaMask/mobile-platform"
+      ]
     },
     {
       "file": "app/components/UI/AccountApproval/index.js",
@@ -1511,7 +1552,7 @@
       "count": 1,
       "hits": [
         {
-          "line": 180,
+          "line": 181,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1582,12 +1623,30 @@
       ]
     },
     {
+      "file": "app/components/UI/Rewards/utils/claimBatchNotifications.ts",
+      "area": "UI/Rewards",
+      "count": 1,
+      "hits": [
+        {
+          "line": 35,
+          "kind": "simple",
+          "title": "",
+          "description": "",
+          "i18nKeys": [],
+          "code": "return showSimpleNotification({"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/rewards"
+      ]
+    },
+    {
       "file": "app/components/UI/TokenDetails/components/MoreTokenActionsMenu.tsx",
       "area": "UI/TokenDetails",
       "count": 2,
       "hits": [
         {
-          "line": 190,
+          "line": 186,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1598,7 +1657,7 @@
           "code": "NotificationManager.showSimpleNotification({"
         },
         {
-          "line": 236,
+          "line": 231,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1618,7 +1677,7 @@
       "count": 1,
       "hits": [
         {
-          "line": 40,
+          "line": 36,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1639,7 +1698,7 @@
       "count": 1,
       "hits": [
         {
-          "line": 349,
+          "line": 342,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1660,7 +1719,7 @@
       "count": 1,
       "hits": [
         {
-          "line": 358,
+          "line": 350,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1682,7 +1741,7 @@
       "count": 1,
       "hits": [
         {
-          "line": 322,
+          "line": 343,
           "kind": "simple",
           "title": "",
           "description": "",
@@ -1877,25 +1936,25 @@
       "callCount": 4,
       "calls": [
         {
-          "line": 132,
+          "line": 202,
           "code": "toast({",
           "hint": "price_alerts.fetch_error",
           "kind": "call"
         },
         {
-          "line": 223,
+          "line": 317,
           "code": "toast({",
           "hint": "price_alerts.delete_success",
           "kind": "call"
         },
         {
-          "line": 233,
+          "line": 327,
           "code": "toast({",
           "hint": "price_alerts.delete_error",
           "kind": "call"
         },
         {
-          "line": 300,
+          "line": 407,
           "code": "toast({",
           "hint": "price_alerts.toggle_error",
           "kind": "call"
@@ -1916,13 +1975,13 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 70,
+          "line": 119,
           "code": "toast({",
           "hint": "price_alerts.save_success",
           "kind": "call"
         },
         {
-          "line": 81,
+          "line": 130,
           "code": "toast({",
           "hint": "price_alerts.save_error",
           "kind": "call"
@@ -1930,6 +1989,87 @@
       ],
       "codeowners": [
         "@MetaMask/metamask-assets"
+      ]
+    },
+    {
+      "file": "app/components/UI/Assets/PriceAlerts/perpApi.ts",
+      "area": "UI/Assets",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 289,
+          "code": "toast({",
+          "hint": "price_alerts.save_success",
+          "kind": "call"
+        },
+        {
+          "line": 298,
+          "code": "toast({",
+          "hint": "price_alerts.save_error",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/metamask-assets"
+      ]
+    },
+    {
+      "file": "app/components/UI/Predict/utils/predictErrorHandler.ts",
+      "area": "UI/Predict",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 127,
+          "code": "toast({",
+          "hint": "predict.deposit.try_again",
+          "kind": "call"
+        },
+        {
+          "line": 135,
+          "code": "toast(content);",
+          "hint": "",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
+      "file": "app/components/UI/Ramp/Views/Modals/SettingsModal/SettingsModal.tsx",
+      "area": "UI/Ramp",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 151,
+          "code": "toast({",
+          "hint": "fiat_on_ramp.build_quote_settings_modal.logged_out_success",
+          "kind": "call"
+        },
+        {
+          "line": 161,
+          "code": "toast({",
+          "hint": "fiat_on_ramp.build_quote_settings_modal.logged_out_error",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/money-movement"
       ]
     },
     {
@@ -1943,13 +2083,13 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 197,
+          "line": 198,
           "code": "toast({",
           "hint": "collectible.not_owner_error_title",
           "kind": "call"
         },
         {
-          "line": 207,
+          "line": 208,
           "code": "toast({",
           "hint": "collectible.ownership_verification_error_title",
           "kind": "call"
@@ -1957,6 +2097,32 @@
       ],
       "codeowners": [
         "@MetaMask/metamask-assets"
+      ]
+    },
+    {
+      "file": "app/components/Views/MultichainAccounts/MultichainAccountPermissions/MultichainAccountPermissions.tsx",
+      "area": "Views/MultichainAccounts",
+      "role": "consumer",
+      "symbols": [
+        "toast"
+      ],
+      "callCount": 2,
+      "calls": [
+        {
+          "line": 201,
+          "code": "toast({",
+          "hint": "toast.accounts_permissions_updated",
+          "kind": "call"
+        },
+        {
+          "line": 275,
+          "code": "toast({",
+          "hint": "toast.disconnected_all",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/accounts-engineers"
       ]
     },
     {
@@ -1972,7 +2138,7 @@
         {
           "line": 38,
           "code": "toast({",
-          "hint": "account_details.account_copied_to_clipboard",
+          "hint": "account_details.token_contract_address_copied_to_clipboard",
           "kind": "call"
         }
       ],
@@ -2002,6 +2168,48 @@
       ]
     },
     {
+      "file": "app/components/UI/Bridge/components/CancelLimitOrderModal/CancelLimitOrderModalScreen.tsx",
+      "area": "UI/Bridge",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 32,
+          "code": "toast({",
+          "hint": "bridge.limit.order_canceled_title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/swaps-engineers"
+      ]
+    },
+    {
+      "file": "app/components/UI/Bridge/components/LimitOrderConfirmationModal/LimitOrderConfirmationModalScreen.tsx",
+      "area": "UI/Bridge",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 369,
+          "code": "toast({",
+          "hint": "bridge.limit.order_created_title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/swaps-engineers"
+      ]
+    },
+    {
       "file": "app/components/UI/CollectibleDetectionModal/index.tsx",
       "area": "UI/CollectibleDetectionModal",
       "role": "consumer",
@@ -2023,6 +2231,90 @@
       ]
     },
     {
+      "file": "app/components/UI/Earn/hooks/useEarnToasts.tsx",
+      "area": "UI/Earn",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 57,
+          "code": "toast(toastOptions);",
+          "hint": "Success",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/earn"
+      ]
+    },
+    {
+      "file": "app/components/UI/HardwareWallet/Swaps/hwSwapSuccess.ts",
+      "area": "UI/HardwareWallet",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 29,
+          "code": "toast({",
+          "hint": "bridge.hardware_wallet_progress.submitted_title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/accounts-engineers"
+      ]
+    },
+    {
+      "file": "app/components/UI/Money/hooks/useMoneyToasts.tsx",
+      "area": "UI/Money",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 167,
+          "code": "toast({",
+          "hint": "",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/earn"
+      ]
+    },
+    {
+      "file": "app/components/UI/Ramp/utils/v2OrderToast.ts",
+      "area": "UI/Ramp",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 130,
+          "code": "toast(toastOptions);",
+          "hint": "",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/money-movement"
+      ]
+    },
+    {
       "file": "app/components/UI/TokenDetails/hooks/useCopyTokenContractAddress.ts",
       "area": "UI/TokenDetails",
       "role": "consumer",
@@ -2035,13 +2327,137 @@
         {
           "line": 18,
           "code": "toast({",
-          "hint": "account_details.account_copied_to_clipboard",
+          "hint": "account_details.token_contract_address_copied_to_clipboard",
           "kind": "call"
         }
       ],
       "codeowners": [
         "@MetaMask/metamask-assets"
       ]
+    },
+    {
+      "file": "app/components/UI/Transactions/index.js",
+      "area": "UI/Transactions",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 478,
+          "code": "toast({",
+          "hint": "transaction_update_toast.title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux"
+      ]
+    },
+    {
+      "file": "app/components/Views/ActivityList/useUnifiedTxActions.ts",
+      "area": "Views/ActivityList",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 113,
+          "code": "toast({",
+          "hint": "transaction_update_toast.title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux"
+      ]
+    },
+    {
+      "file": "app/components/Views/AddressQRCode/index.js",
+      "area": "Views/AddressQRCode",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 112,
+          "code": "toast({",
+          "hint": "account_details.account_copied_to_clipboard",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux"
+      ]
+    },
+    {
+      "file": "app/components/Views/ImportFromSecretRecoveryPhrase/index.tsx",
+      "area": "Views/ImportFromSecretRecoveryPhrase",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 505,
+          "code": "toast({",
+          "hint": "import_from_seed.seed_phrase_length_error",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/web3auth"
+      ]
+    },
+    {
+      "file": "app/components/Views/ImportNewSecretRecoveryPhrase/index.tsx",
+      "area": "Views/ImportNewSecretRecoveryPhrase",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 246,
+          "code": "toast({",
+          "hint": "import_new_secret_recovery_phrase.success_1",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/web3auth"
+      ]
+    },
+    {
+      "file": "app/components/Views/ManageAccounts/sheets/RemoveAccount/RemoveAccount.tsx",
+      "area": "Views/ManageAccounts",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 67,
+          "code": "toast({",
+          "hint": "accounts.account_removed_toast",
+          "kind": "call"
+        }
+      ],
+      "codeowners": []
     },
     {
       "file": "app/components/Views/MultichainAccounts/AddressList/AddressList.tsx",
@@ -2053,7 +2469,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 116,
+          "line": 117,
           "code": "toast({",
           "hint": "notifications.address_copied_to_clipboard",
           "kind": "call"
@@ -2073,9 +2489,29 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 726,
+          "line": 730,
           "code": "toast({",
           "hint": "toast.permissions_updated",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/accounts-engineers"
+      ]
+    },
+    {
+      "file": "app/components/Views/MultichainAccounts/MultichainAccountsConnectedList/MultichainAccountsConnectedList.tsx",
+      "area": "Views/MultichainAccounts",
+      "role": "consumer",
+      "symbols": [
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 87,
+          "code": "toast({",
+          "hint": "toast.now_active",
           "kind": "call"
         }
       ],
@@ -2093,7 +2529,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 190,
+          "line": 192,
           "code": "toast({",
           "hint": "multichain_accounts.private_key_list.copied",
           "kind": "call"
@@ -2104,21 +2540,157 @@
       ]
     },
     {
-      "file": "app/components/Nav/App/App.tsx",
+      "file": "app/components/Views/Notifications/Details/hooks/useCopyClipboard.ts",
+      "area": "Views/Notifications",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 27,
+          "code": "toast({",
+          "hint": "Success",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/engagement"
+      ]
+    },
+    {
+      "file": "app/components/Views/Notifications/PushNotificationOnboarding/index.tsx",
+      "area": "Views/Notifications",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 89,
+          "code": "toast({",
+          "hint": "Success",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/engagement"
+      ]
+    },
+    {
+      "file": "app/components/Views/QRAccountDisplay/QRAccountDisplay.tsx",
+      "area": "Views/QRAccountDisplay",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 54,
+          "code": "toast({",
+          "hint": "Success",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux"
+      ]
+    },
+    {
+      "file": "app/components/Views/RevealPrivateCredential/RevealPrivateCredential.tsx",
+      "area": "Views/RevealPrivateCredential",
+      "role": "consumer",
+      "symbols": [
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 252,
+          "code": "toast({",
+          "hint": "reveal_credential.copied_to_clipboard",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/web3auth"
+      ]
+    },
+    {
+      "file": "app/components/Views/Settings/Contacts/ContactForm/ContactFormFields.tsx",
+      "area": "Views/Settings",
+      "role": "consumer",
+      "symbols": [
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 61,
+          "code": "toast({",
+          "hint": "notifications.address_copied_to_clipboard",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux"
+      ]
+    },
+    {
+      "file": "app/components/Views/Settings/NotificationsSettings/FeatureNotificationsGateSheet.tsx",
+      "area": "Views/Settings",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 115,
+          "code": "toast({",
+          "hint": "notifications.feature_gate.error",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/mobile-core-ux",
+        "@MetaMask/engagement"
+      ]
+    },
+    {
+      "file": "app/components/hooks/useBasicFunctionalityConsolidation.tsx",
+      "area": "hooks/useBasicFunctionalityConsolidation.tsx",
+      "role": "consumer",
+      "symbols": [
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 201,
+          "code": "toast({",
+          "hint": "",
+          "kind": "call"
+        }
+      ],
+      "codeowners": []
+    },
+    {
+      "file": "app/components/Nav/App/ToasterOverlay/ToasterOverlay.tsx",
       "area": "Nav/App",
       "role": "host",
       "symbols": [
         "Toaster"
       ],
       "callCount": 0,
-      "calls": [
-        {
-          "line": 1577,
-          "code": "<Toaster />",
-          "hint": "",
-          "kind": "host"
-        }
-      ],
+      "calls": [],
       "codeowners": []
     }
   ]
