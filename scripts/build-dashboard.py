@@ -4,9 +4,23 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import subprocess
 from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+PR_STORE = ROOT / "data" / "toast-prs.json"
+
+
+def _load_scan_toasts():
+    spec = importlib.util.spec_from_file_location(
+        "scan_toasts", Path(__file__).resolve().parent / "scan-toasts.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    return module
 
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="en" class="dark">
@@ -1320,6 +1334,30 @@ TEMPLATE = r"""<!DOCTYPE html>
         (e) => e.count || e.usages?.length || 0,
       );
       mergePrs(cl, DATA.mmdsToasts);
+
+      function applyToastPrs(target, system) {
+        for (const pr of DATA.toastPRs || []) {
+          if (String(pr.state || '').toUpperCase() === 'CLOSED') continue;
+          const systems = pr.systems?.length ? pr.systems : ['cl'];
+          if (!systems.includes(system)) continue;
+          const ownerList = pr.owners?.length ? pr.owners : [''];
+          for (const owner of ownerList) {
+            const label = owner ? ownerLabel(owner) : 'unassigned';
+            let row = target.get(label);
+            if (!row) {
+              row = { files: 0, calls: 0, prs: [], owner: owner || '' };
+              target.set(label, row);
+            }
+            const key = pr.number || pr.url;
+            if (key && !row.prs.some((p) => (p.number || p.url) === key)) {
+              row.prs.push(pr);
+            }
+          }
+        }
+      }
+      applyToastPrs(cl, 'cl');
+      applyToastPrs(bn, 'bn');
+
       const labels = [...new Set([...cl.keys(), ...bn.keys()])]
         .sort((a, b) => {
           if (a === 'unassigned') return 1;
@@ -1756,33 +1794,34 @@ TEMPLATE = r"""<!DOCTYPE html>
 
 def fetch_toast_prs(author: str = "amandaye0h", repo: str = "MetaMask/metamask-mobile") -> list[dict]:
     """Open and merged toast-related PRs for the dashboard author."""
-    prs: list[dict] = []
-    for state in ("open", "merged"):
-        try:
-            raw = subprocess.check_output(
-                [
-                    "gh",
-                    "pr",
-                    "list",
-                    "--repo",
-                    repo,
-                    "--author",
-                    author,
-                    "--state",
-                    state,
-                    "--json",
-                    "number,title,isDraft,url,files,state",
-                    "--limit",
-                    "50",
-                ],
-                text=True,
-                timeout=30,
-            )
-        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
-            print(f"Skipping {state} PR status: {exc}")
-            continue
-        prs.extend(json.loads(raw))
-    return [pr for pr in prs if _is_toast_migration_pr(pr)]
+    try:
+        raw = subprocess.check_output(
+            [
+                "gh",
+                "pr",
+                "list",
+                "--repo",
+                repo,
+                "--search",
+                f"author:{author} migrate toast",
+                "--state",
+                "all",
+                "--json",
+                "number,title,isDraft,url,files,state",
+                "--limit",
+                "100",
+            ],
+            text=True,
+            timeout=45,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+        print(f"Skipping PR status: {exc}")
+        return []
+    return [
+        pr
+        for pr in json.loads(raw)
+        if _is_toast_migration_pr(pr) and str(pr.get("state", "")).upper() != "CLOSED"
+    ]
 
 
 def _is_toast_migration_pr(pr: dict) -> bool:
@@ -1795,21 +1834,110 @@ def _pr_sort_key(info: dict) -> tuple:
     return (is_open, info.get("number") or 0)
 
 
+def _unique(items: list[str]) -> list[str]:
+    seen: set[str] = set()
+    out: list[str] = []
+    for item in items:
+        if not item or item in seen:
+            continue
+        seen.add(item)
+        out.append(item)
+    return out
+
+
+def _inventory_lookups(inventory: dict) -> tuple[dict[str, list[str]], dict[str, str]]:
+    owners_by_file: dict[str, list[str]] = {}
+    system_by_file: dict[str, str] = {}
+    for key, system in (
+        ("componentLibraryToasts", "cl"),
+        ("mmdsToasts", "cl"),
+        ("baseNotificationProducers", "bn"),
+        ("baseNotificationConsumers", "bn"),
+    ):
+        for entry in inventory.get(key) or []:
+            path = entry.get("file")
+            if not path:
+                continue
+            owners_by_file[path] = list(entry.get("codeowners") or [])
+            system_by_file[path] = system
+    return owners_by_file, system_by_file
+
+
+def upsert_toast_prs(
+    inventory: dict,
+    fetched: list[dict],
+    codeowners=None,
+) -> list[dict]:
+    """Keep a durable record of toast PRs so merged work stays on the status table."""
+    stored = []
+    if PR_STORE.is_file():
+        try:
+            stored = json.loads(PR_STORE.read_text())
+        except json.JSONDecodeError:
+            stored = []
+    by_number: dict[int, dict] = {int(p["number"]): p for p in stored if p.get("number")}
+    owners_by_file, system_by_file = _inventory_lookups(inventory)
+
+    for pr in fetched:
+        number = int(pr["number"])
+        existing = by_number.get(number, {})
+        owners: list[str] = []
+        systems: list[str] = []
+        for file_info in pr.get("files") or []:
+            path = file_info.get("path")
+            if (
+                not path
+                or path.startswith("tests/")
+                or any(token in path for token in (".test.", ".stories.", "__mocks__", "__snapshots__"))
+            ):
+                continue
+            owners.extend(owners_by_file.get(path) or [])
+            if codeowners is not None:
+                owners.extend(codeowners.owners_for(path))
+            system = system_by_file.get(path)
+            if system:
+                systems.append(system)
+        owners = _unique(owners) or list(existing.get("owners") or [])
+        systems = _unique(systems) or list(existing.get("systems") or ["cl"])
+        by_number[number] = {
+            "number": number,
+            "url": pr.get("url") or existing.get("url"),
+            "title": pr.get("title") or existing.get("title"),
+            "draft": bool(pr.get("isDraft")),
+            "state": str(pr.get("state") or existing.get("state") or "OPEN").upper(),
+            "owners": owners,
+            "systems": systems,
+        }
+
+    records = [by_number[n] for n in sorted(by_number)]
+    PR_STORE.parent.mkdir(parents=True, exist_ok=True)
+    PR_STORE.write_text(json.dumps(records, indent=2) + "\n")
+    print(f"Stored {len(records)} toast PR(s) in {PR_STORE}")
+    return records
+
+
 def attach_pr_status(inventory: dict, prs: list[dict]) -> None:
     """Attach open and merged toast PRs onto matching inventory files."""
     by_file: dict[str, dict] = {}
+    fetched_by_number = {int(pr["number"]): pr for pr in prs if pr.get("number")}
     for pr in prs:
         info = {
             "number": pr["number"],
             "url": pr["url"],
             "title": pr["title"],
-            "draft": bool(pr.get("isDraft")),
+            "draft": bool(pr.get("isDraft", pr.get("draft"))),
             "state": str(pr.get("state") or "OPEN").upper(),
         }
-        for file_info in pr.get("files") or []:
-            path = file_info.get("path")
-            if not path:
-                continue
+        files = pr.get("files") or []
+        paths = [f.get("path") for f in files if isinstance(f, dict) and f.get("path")]
+        raw = fetched_by_number.get(int(pr["number"]), {})
+        if not paths:
+            paths = [
+                f.get("path")
+                for f in (raw.get("files") or [])
+                if isinstance(f, dict) and f.get("path")
+            ]
+        for path in paths:
             existing = by_file.get(path)
             if existing is None or _pr_sort_key(info) > _pr_sort_key(existing):
                 by_file[path] = info
@@ -1836,17 +1964,31 @@ def main() -> None:
     parser.add_argument(
         "--inventory",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "data" / "inventory.json",
+        default=ROOT / "data" / "inventory.json",
     )
     parser.add_argument(
         "--out",
         type=Path,
-        default=Path(__file__).resolve().parents[1] / "dashboard" / "index.html",
+        default=ROOT / "dashboard" / "index.html",
+    )
+    parser.add_argument(
+        "--mobile-root",
+        type=Path,
+        default=Path(__file__).resolve().parents[2] / "metamask-mobile",
+        help="Optional metamask-mobile checkout for CODEOWNERS",
     )
     args = parser.parse_args()
 
     inventory = json.loads(args.inventory.read_text())
-    attach_pr_status(inventory, fetch_toast_prs())
+    scan_toasts = _load_scan_toasts()
+    codeowners = None
+    mobile_root = args.mobile_root.resolve()
+    if mobile_root.is_dir():
+        codeowners = scan_toasts.load_codeowners(mobile_root)
+    fetched = fetch_toast_prs()
+    toast_prs = upsert_toast_prs(inventory, fetched, codeowners)
+    attach_pr_status(inventory, fetched)
+    inventory["toastPRs"] = toast_prs
     html = TEMPLATE.replace("__DATA__", json.dumps(inventory))
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(html)
