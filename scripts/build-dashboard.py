@@ -144,21 +144,18 @@ TEMPLATE = r"""<!DOCTYPE html>
       letter-spacing: -0.01em;
     }
 
-    .roadmap-group ul {
-      margin: 0;
-      padding-left: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-      font-size: 0.875rem;
-      line-height: 1.45;
-      color: var(--foreground);
+    .roadmap-group .list {
+      gap: 0.75rem;
     }
 
-    .roadmap-group code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.8125rem;
-      color: color-mix(in oklab, var(--foreground) 80%, transparent);
+    .roadmap-card .card-title {
+      font-weight: 500;
+    }
+
+    .roadmap-card code {
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--teal-bright);
     }
 
     .list-toolbar {
@@ -862,18 +859,33 @@ TEMPLATE = r"""<!DOCTYPE html>
     <section class="roadmap" aria-label="Migration plan">
       <div class="roadmap-group">
         <h2>Complete migration</h2>
-        <ul>
-          <li>Refactor remaining component-library toasts with no codeowners</li>
-          <li>Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</li>
-        </ul>
+        <div class="list">
+          <article class="card roadmap-card">
+            <div class="badges"><span class="badge">component-library</span><span class="badge warn">no codeowners</span></div>
+            <h3 class="card-title"><span class="card-title-path">Refactor remaining component-library toasts with no codeowners</span></h3>
+          </article>
+          <article class="card roadmap-card">
+            <div class="badges"><span class="badge">MMDS</span><span class="badge warn">testids</span></div>
+            <h3 class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></h3>
+          </article>
+        </div>
       </div>
       <div class="roadmap-group">
         <h2>Clean up dead code once migration is complete</h2>
-        <ul>
-          <li>Remove toast in component-library</li>
-          <li>Remove BaseNotification in component-library</li>
-          <li>Remove ToastService</li>
-        </ul>
+        <div class="list">
+          <article class="card roadmap-card">
+            <div class="badges"><span class="badge">component-library</span><span class="badge outline">remove</span></div>
+            <h3 class="card-title"><span class="card-title-path">Remove toast in component-library</span></h3>
+          </article>
+          <article class="card roadmap-card">
+            <div class="badges"><span class="badge">component-library</span><span class="badge outline">remove</span></div>
+            <h3 class="card-title"><span class="card-title-path">Remove BaseNotification in component-library</span></h3>
+          </article>
+          <article class="card roadmap-card">
+            <div class="badges"><span class="badge">ToastService</span><span class="badge outline">remove</span></div>
+            <h3 class="card-title"><span class="card-title-path">Remove ToastService</span></h3>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -1300,7 +1312,10 @@ TEMPLATE = r"""<!DOCTYPE html>
           row.calls += countOf(entry) || 0;
           if (entry.pr) {
             const key = entry.pr.number || entry.pr.url;
-            if (key && !row.prs.some((p) => (p.number || p.url) === key)) {
+            const stored = (DATA.toastPRs || []).find((p) => (p.number || p.url) === key);
+            const assigned = (stored?.owners || []).filter(Boolean);
+            const skipUnassigned = label === 'unassigned' && assigned.length;
+            if (key && !skipUnassigned && !row.prs.some((p) => (p.number || p.url) === key)) {
               row.prs.push(entry.pr);
             }
           }
@@ -1319,7 +1334,10 @@ TEMPLATE = r"""<!DOCTYPE html>
             target.set(label, row);
           }
           const key = entry.pr.number || entry.pr.url;
-          if (key && !row.prs.some((p) => (p.number || p.url) === key)) {
+          const stored = (DATA.toastPRs || []).find((p) => (p.number || p.url) === key);
+          const assigned = (stored?.owners || []).filter(Boolean);
+          const skipUnassigned = label === 'unassigned' && assigned.length;
+          if (key && !skipUnassigned && !row.prs.some((p) => (p.number || p.url) === key)) {
             row.prs.push(entry.pr);
           }
         }
@@ -1340,6 +1358,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           const ownerList = pr.owners?.length ? pr.owners : [''];
           for (const owner of ownerList) {
             const label = owner ? ownerLabel(owner) : 'unassigned';
+            if (label === 'unassigned' && ownerList.some(Boolean)) continue;
             let row = target.get(label);
             if (!row) {
               row = { files: 0, calls: 0, prs: [], owner: owner || '' };
@@ -1379,7 +1398,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         ).join('<span class="status-state-sep"> · </span>');
       }
 
-      function cell(stats) {
+      function cell(stats, { preferCalls = false } = {}) {
         if (!stats) return '<span class="status-empty">—</span>';
         const prs = [...(stats.prs || [])].sort((a, b) => (a.number || 0) - (b.number || 0));
         const pr = prs.length
@@ -1387,12 +1406,15 @@ TEMPLATE = r"""<!DOCTYPE html>
               prLink(p, p.number ? `#${p.number}` : p.url || '')
             ).filter(Boolean).join(' · ')}</div>`
           : '';
-        if (!stats.files && !pr) return '<span class="status-empty">—</span>';
-        const nums = prs.length
-          ? `<div class="status-nums">${prStatusLabel(prs)}</div>`
-          : stats.files
-            ? `<div class="status-nums">${stats.calls} call${stats.calls === 1 ? '' : 's'}</div>`
-            : '';
+        if (!stats.files && !pr && !stats.calls) return '<span class="status-empty">—</span>';
+        const showCalls = stats.calls && (preferCalls || !prs.length);
+        const nums = showCalls
+          ? `<div class="status-nums">${stats.calls} call${stats.calls === 1 ? '' : 's'}</div>`
+          : prs.length
+            ? `<div class="status-nums">${prStatusLabel(prs)}</div>`
+            : stats.files
+              ? `<div class="status-nums">${stats.calls} call${stats.calls === 1 ? '' : 's'}</div>`
+              : '';
         return `${nums}${pr}`;
       }
 
@@ -1402,7 +1424,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           : ownerBadges([cl.get(label)?.owner || bn.get(label)?.owner || label]);
         return `<tr>
           <th scope="row"><div class="status-owner">${ownerHtml}</div></th>
-          <td>${cell(cl.get(label))}</td>
+          <td>${cell(cl.get(label), { preferCalls: label === 'unassigned' })}</td>
           <td>${cell(bn.get(label))}</td>
         </tr>`;
       }).join('');
