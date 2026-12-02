@@ -1330,8 +1330,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 
       const cl = tally(DATA.componentLibraryToasts, (e) => e.callCount);
       const bn = tally(
-        [...(DATA.baseNotificationProducers || []), ...(DATA.baseNotificationConsumers || [])],
-        (e) => e.count || e.usages?.length || 0,
+        DATA.baseNotificationConsumers || [],
+        (e) => e.usages?.length || 0,
       );
       mergePrs(cl, DATA.mmdsToasts);
 

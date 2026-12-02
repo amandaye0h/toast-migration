@@ -253,7 +253,7 @@
     "number": 40958,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40958",
     "title": "refactor(predict): migrate cash out, withdraw and share toasts to design system toast (1/5)",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/predict"
@@ -318,8 +318,8 @@
     "number": 40963,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40963",
     "title": "refactor(bridge): migrate ToastService toasts to design system toast (1/4)",
-    "draft": true,
-    "state": "OPEN",
+    "draft": false,
+    "state": "MERGED",
     "owners": [
       "@MetaMask/swaps-engineers"
     ],
@@ -332,7 +332,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40972",
     "title": "refactor(onboarding): migrate BaseNotification to design system Toast",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/web3auth"
     ],
