@@ -107,6 +107,36 @@
       color: var(--muted-foreground);
     }
 
+    .roadmap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .roadmap-group h2 {
+      margin: 0 0 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .roadmap-group ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--foreground);
+    }
+
+    .roadmap-group code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8125rem;
+      color: color-mix(in oklab, var(--foreground) 80%, transparent);
+    }
+
     .list-toolbar {
       display: flex;
       align-items: center;
@@ -804,6 +834,24 @@
         <p class="meta" id="meta"></p>
       </div>
     </header>
+
+    <section class="roadmap" aria-label="Migration plan">
+      <div class="roadmap-group">
+        <h2>Complete migration</h2>
+        <ul>
+          <li>Refactor remaining component-library toasts with no codeowners</li>
+          <li>Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</li>
+        </ul>
+      </div>
+      <div class="roadmap-group">
+        <h2>Clean up dead code once migration is complete</h2>
+        <ul>
+          <li>Remove toast in component-library</li>
+          <li>Remove BaseNotification in component-library</li>
+          <li>Remove ToastService</li>
+        </ul>
+      </div>
+    </section>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">Status</button>
