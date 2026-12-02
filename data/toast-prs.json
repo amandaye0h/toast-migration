@@ -146,8 +146,8 @@
   {
     "number": 35298,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/35298",
-    "title": "refactor(toast): migrate perps toasts to the design system",
-    "draft": true,
+    "title": "refactor(toast): migrate perps toasts to the design system (2/2)",
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/perps"
@@ -199,9 +199,9 @@
   {
     "number": 35307,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/35307",
-    "title": "refactor(card): migrate toasts to the design system",
-    "draft": true,
-    "state": "OPEN",
+    "title": "refactor(card): migrate money-account linkage toasts to the design system (3/3)",
+    "draft": false,
+    "state": "MERGED",
     "owners": [
       "@MetaMask/card"
     ],
@@ -231,6 +231,149 @@
     "state": "MERGED",
     "owners": [
       "@MetaMask/card"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40956,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40956",
+    "title": "refactor: migrate UI/Notification wrappers from BaseNotification to design system Toast",
+    "draft": false,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/engagement"
+    ],
+    "systems": [
+      "bn"
+    ]
+  },
+  {
+    "number": 40958,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40958",
+    "title": "refactor(predict): migrate cash out, withdraw and share toasts to design system toast (1/5)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40959,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40959",
+    "title": "refactor(predict): migrate place order and claim toasts to design system toast (2/5)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40960,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40960",
+    "title": "refactor(predict): migrate action guard and preview sheet toasts to design system toast (3/5)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40961,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40961",
+    "title": "refactor(predict): migrate deposit and claim registration toasts to design system toast (4/5)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40962,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40962",
+    "title": "refactor(predict): migrate withdraw and order registration toasts to design system toast (5/5)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40963,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40963",
+    "title": "refactor(bridge): migrate ToastService toasts to design system toast (1/4)",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/swaps-engineers"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40972,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40972",
+    "title": "refactor(onboarding): migrate BaseNotification to design system Toast",
+    "draft": false,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/web3auth"
+    ],
+    "systems": [
+      "bn"
+    ]
+  },
+  {
+    "number": 40990,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40990",
+    "title": "refactor(card): migrate Card view toasts to the design system (1/3)",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/card"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 40991,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40991",
+    "title": "refactor(card): migrate Card component and hook toasts to the design system (2/3)",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/card"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41076,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41076",
+    "title": "refactor(perps): migrate withdrawal and developer-option toasts to the design-system toast (1/2)",
+    "draft": false,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/perps"
     ],
     "systems": [
       "cl"
