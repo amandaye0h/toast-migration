@@ -1,14 +1,14 @@
 {
   "sourceRepo": "metamask-mobile",
-  "sourcePath": "/private/tmp/metamask-mobile-scan/app",
-  "scannedAt": "2026-12-01T15:49:36",
+  "sourcePath": "/Users/amanda/Documents/metamask-mobile/app",
+  "scannedAt": "2026-12-02T22:29:38",
   "summary": {
-    "componentLibraryToastFiles": 54,
-    "componentLibraryToastCalls": 105,
+    "componentLibraryToastFiles": 50,
+    "componentLibraryToastCalls": 102,
     "componentLibraryByArea": {
       "UI/Card": 17,
-      "UI/Predict": 9,
       "UI/Perps": 8,
+      "UI/Predict": 5,
       "Views/Mfa": 3,
       "Views/SocialLeaderboard": 3,
       "Nav/App": 3,
@@ -25,11 +25,12 @@
     "baseNotificationConsumerFiles": 4,
     "baseNotificationProducerFiles": 17,
     "baseNotificationProducerCalls": 25,
-    "mmdsToastFiles": 53,
-    "mmdsToastCalls": 61,
+    "mmdsToastFiles": 56,
+    "mmdsToastCalls": 64,
     "mmdsByArea": {
       "Views/MultichainAccounts": 5,
       "UI/Assets": 4,
+      "UI/Predict": 4,
       "UI/Ramp": 3,
       "UI/Rewards": 3,
       "Views/confirmations": 3,
@@ -39,7 +40,6 @@
       "Views/Notifications": 2,
       "Views/Settings": 2,
       "Views/SocialLeaderboard": 2,
-      "UI/Predict": 1,
       "Views/AddAsset": 1,
       "UI/AssetOverview": 1,
       "UI/CollectibleDetectionModal": 1,
@@ -433,17 +433,17 @@
       "callCount": 3,
       "calls": [
         {
-          "line": 66,
+          "line": 81,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 86,
+          "line": 101,
           "code": "showToast(confirmation);",
           "hint": ""
         },
         {
-          "line": 100,
+          "line": 115,
           "code": "showToast(",
           "hint": ""
         }
@@ -754,12 +754,12 @@
       "callCount": 2,
       "calls": [
         {
-          "line": 86,
+          "line": 102,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         },
         {
-          "line": 103,
+          "line": 119,
           "code": "toastRef?.current?.showToast({",
           "hint": ""
         }
@@ -1007,57 +1007,6 @@
       ]
     },
     {
-      "file": "app/components/UI/Predict/hooks/usePredictCashOut.ts",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 57,
-          "code": "toastRef?.current?.showToast({",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
-      "file": "app/components/UI/Predict/hooks/usePredictShare.ts",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 46,
-          "code": "return toastRef?.current?.showToast(",
-          "hint": ""
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
-      "file": "app/components/UI/Predict/hooks/usePredictWithdraw.ts",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 1,
-      "calls": [
-        {
-          "line": 41,
-          "code": "toastRef?.current?.showToast({",
-          "hint": "\\n"
-        }
-      ],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
       "file": "app/components/UI/PredictNext/notifications/usePredictDepositToastRegistrations.ts",
       "area": "UI/PredictNext",
       "role": "bridge",
@@ -1200,17 +1149,6 @@
       "codeowners": []
     },
     {
-      "file": "app/components/UI/Predict/hooks/usePredictShare.utils.tsx",
-      "area": "UI/Predict",
-      "role": "consumer",
-      "via": "import",
-      "callCount": 0,
-      "calls": [],
-      "codeowners": [
-        "@MetaMask/predict"
-      ]
-    },
-    {
       "file": "app/components/Views/Root/index.tsx",
       "area": "Views/Root",
       "role": "host",
@@ -1278,7 +1216,7 @@
           "code": "import BaseNotification from '../../../component-library/components-temp/BaseNotification';"
         },
         {
-          "line": 1406,
+          "line": 1337,
           "code": "<BaseNotification"
         }
       ],
@@ -2194,6 +2132,69 @@
       ]
     },
     {
+      "file": "app/components/UI/Predict/hooks/usePredictCashOut.ts",
+      "area": "UI/Predict",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 50,
+          "code": "toast({",
+          "hint": "predict.order.cashout_failed",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
+      "file": "app/components/UI/Predict/hooks/usePredictShare.ts",
+      "area": "UI/Predict",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 41,
+          "code": "toast({",
+          "hint": "predict.toasts.copied_to_clipboard",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
+      "file": "app/components/UI/Predict/hooks/usePredictWithdraw.ts",
+      "area": "UI/Predict",
+      "role": "consumer",
+      "symbols": [
+        "ToastSeverity",
+        "toast"
+      ],
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 36,
+          "code": "toast({",
+          "hint": "predict.withdraw.error_title",
+          "kind": "call"
+        }
+      ],
+      "codeowners": [
+        "@MetaMask/predict"
+      ]
+    },
+    {
       "file": "app/components/UI/QRHardware/QRSigningTransactionModal.tsx",
       "area": "UI/QRHardware",
       "role": "consumer",
@@ -2690,7 +2691,7 @@
       "callCount": 1,
       "calls": [
         {
-          "line": 397,
+          "line": 410,
           "code": "toast({",
           "hint": "detected_tokens.address_copied_to_clipboard",
           "kind": "call"

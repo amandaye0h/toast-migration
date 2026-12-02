@@ -219,7 +219,6 @@
       "@MetaMask/mobile-platform"
     ],
     "systems": [
-      "bn",
       "cl"
     ]
   },

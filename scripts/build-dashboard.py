@@ -154,7 +154,16 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .roadmap-card .card-title {
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+      font-size: 0.9375rem;
       font-weight: 500;
+      color: var(--muted-foreground);
+    }
+
+    .roadmap-card .card-title::before {
+      content: "•";
+      flex-shrink: 0;
+      color: var(--muted-foreground);
     }
 
     .roadmap-card code {
@@ -866,15 +875,16 @@ TEMPLATE = r"""<!DOCTYPE html>
         <h2>Complete migration</h2>
         <p class="card-title"><span class="card-title-path">Refactor remaining component-library toasts with no codeowners</span></p>
         <p class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></p>
+        <p class="card-title"><span class="card-title-path">Refactor <code>ToastModal.ts</code></span></p>
       </article>
       <div class="roadmap-group">
         <h2>Clean up dead code once migration is complete</h2>
         <div class="list">
           <article class="card roadmap-card">
-            <h3 class="card-title"><span class="card-title-path">Remove toast in component-library</span></h3>
+            <h3 class="card-title"><span class="card-title-path">Remove Toast in component-library</span></h3>
           </article>
           <article class="card roadmap-card">
-            <h3 class="card-title"><span class="card-title-path">Remove BaseNotification in component-library</span></h3>
+            <h3 class="card-title"><span class="card-title-path">Remove BaseNotification</span></h3>
           </article>
           <article class="card roadmap-card">
             <h3 class="card-title"><span class="card-title-path">Remove ToastService</span></h3>
@@ -1861,10 +1871,12 @@ def _unique(items: list[str]) -> list[str]:
 def _inventory_lookups(inventory: dict) -> tuple[dict[str, list[str]], dict[str, str]]:
     owners_by_file: dict[str, list[str]] = {}
     system_by_file: dict[str, str] = {}
+    # Producers contribute owners but not a system: they are hidden from the
+    # status table, so touching one must not tag a PR as BaseNotification.
     for key, system in (
         ("componentLibraryToasts", "cl"),
         ("mmdsToasts", "cl"),
-        ("baseNotificationProducers", "bn"),
+        ("baseNotificationProducers", None),
         ("baseNotificationConsumers", "bn"),
     ):
         for entry in inventory.get(key) or []:
@@ -1872,7 +1884,8 @@ def _inventory_lookups(inventory: dict) -> tuple[dict[str, list[str]], dict[str,
             if not path:
                 continue
             owners_by_file[path] = list(entry.get("codeowners") or [])
-            system_by_file[path] = system
+            if system:
+                system_by_file[path] = system
     return owners_by_file, system_by_file
 
 
