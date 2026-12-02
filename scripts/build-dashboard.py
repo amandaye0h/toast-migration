@@ -131,42 +131,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       color: var(--muted-foreground);
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
-    }
-
-    @media (min-width: 640px) {
-      .stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-
-    @media (min-width: 900px) {
-      .stats { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-    }
-
-    .stat {
-      background: var(--card);
-      color: var(--card-foreground);
-      border-radius: calc(var(--radius) * 1.4);
-      box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
-      padding: 0.9rem 1rem;
-    }
-
-    .stat-label {
-      font-size: 0.75rem;
-      color: var(--muted-foreground);
-      margin-bottom: 0.35rem;
-    }
-
-    .stat-value {
-      font-size: 1.5rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      line-height: 1;
-    }
-
     .list-toolbar {
       display: flex;
       align-items: center;
@@ -863,8 +827,6 @@ TEMPLATE = r"""<!DOCTYPE html>
         <p class="subtitle">Inventory of toast surfaces in metamask-mobile</p>
         <p class="meta" id="meta"></p>
       </div>
-
-      <div class="stats" id="stats"></div>
     </header>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
@@ -989,19 +951,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById('meta').textContent = `Last updated ${lastUpdated}`;
 
     const s = DATA.summary;
-    document.getElementById('stats').innerHTML = [
-      ['component-library files', s.componentLibraryToastFiles],
-      ['component-library calls', s.componentLibraryToastCalls],
-      ['Base Notification producers', s.baseNotificationProducerFiles],
-      ['Base Notification calls', s.baseNotificationProducerCalls],
-      ['MMDS toast files', s.mmdsToastFiles ?? 0],
-      ['MMDS toast calls', s.mmdsToastCalls ?? 0],
-    ].map(([label, value]) => `
-      <div class="stat">
-        <div class="stat-label">${label}</div>
-        <div class="stat-value">${value}</div>
-      </div>
-    `).join('');
 
     function esc(str) {
       return String(str ?? '')
