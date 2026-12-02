@@ -877,20 +877,12 @@ TEMPLATE = r"""<!DOCTYPE html>
         <p class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></p>
         <p class="card-title"><span class="card-title-path">Refactor <code>ToastModal.ts</code></span></p>
       </article>
-      <div class="roadmap-group">
+      <article class="card roadmap-card">
         <h2>Clean up dead code once migration is complete</h2>
-        <div class="list">
-          <article class="card roadmap-card">
-            <h3 class="card-title"><span class="card-title-path">Remove Toast in component-library</span></h3>
-          </article>
-          <article class="card roadmap-card">
-            <h3 class="card-title"><span class="card-title-path">Remove BaseNotification</span></h3>
-          </article>
-          <article class="card roadmap-card">
-            <h3 class="card-title"><span class="card-title-path">Remove ToastService</span></h3>
-          </article>
-        </div>
-      </div>
+        <p class="card-title"><span class="card-title-path">Remove Toast in component-library</span></p>
+        <p class="card-title"><span class="card-title-path">Remove BaseNotification</span></p>
+        <p class="card-title"><span class="card-title-path">Remove ToastService</span></p>
+      </article>
     </section>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
