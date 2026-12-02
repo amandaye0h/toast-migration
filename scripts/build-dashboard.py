@@ -865,7 +865,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     <header>
       <div class="title-block">
         <h1>Toast Migration</h1>
-        <p class="subtitle">Inventory of toast surfaces in metamask-mobile</p>
         <p class="meta" id="meta"></p>
       </div>
     </header>
