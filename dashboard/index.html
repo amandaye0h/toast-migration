@@ -113,11 +113,16 @@
       gap: 1.25rem;
     }
 
-    .roadmap-group h2 {
-      margin: 0 0 0.5rem;
+    .roadmap-group > h2,
+    .roadmap-card h2 {
+      margin: 0;
       font-size: 0.9375rem;
       font-weight: 600;
       letter-spacing: -0.01em;
+    }
+
+    .roadmap-group > h2 {
+      margin-bottom: 0.5rem;
     }
 
     .roadmap-group .list {
@@ -833,32 +838,21 @@
     </header>
 
     <section class="roadmap" aria-label="Migration plan">
-      <div class="roadmap-group">
+      <article class="card roadmap-card">
         <h2>Complete migration</h2>
-        <div class="list">
-          <article class="card roadmap-card">
-            <div class="badges"><span class="badge">component-library</span><span class="badge warn">no codeowners</span></div>
-            <h3 class="card-title"><span class="card-title-path">Refactor remaining component-library toasts with no codeowners</span></h3>
-          </article>
-          <article class="card roadmap-card">
-            <div class="badges"><span class="badge">MMDS</span><span class="badge warn">testids</span></div>
-            <h3 class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></h3>
-          </article>
-        </div>
-      </div>
+        <p class="card-title"><span class="card-title-path">Refactor remaining component-library toasts with no codeowners</span></p>
+        <p class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></p>
+      </article>
       <div class="roadmap-group">
         <h2>Clean up dead code once migration is complete</h2>
         <div class="list">
           <article class="card roadmap-card">
-            <div class="badges"><span class="badge">component-library</span><span class="badge outline">remove</span></div>
             <h3 class="card-title"><span class="card-title-path">Remove toast in component-library</span></h3>
           </article>
           <article class="card roadmap-card">
-            <div class="badges"><span class="badge">component-library</span><span class="badge outline">remove</span></div>
             <h3 class="card-title"><span class="card-title-path">Remove BaseNotification in component-library</span></h3>
           </article>
           <article class="card roadmap-card">
-            <div class="badges"><span class="badge">ToastService</span><span class="badge outline">remove</span></div>
             <h3 class="card-title"><span class="card-title-path">Remove ToastService</span></h3>
           </article>
         </div>
