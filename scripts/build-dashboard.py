@@ -875,6 +875,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         <p class="card-title"><span class="card-title-path">Refactor remaining component-library toasts with no codeowners</span></p>
         <p class="card-title"><span class="card-title-path">Modify MMDS Toaster API so it can handle testids for the <code>ToastModal.ts</code> test file</span></p>
         <p class="card-title"><span class="card-title-path">Refactor <code>ToastModal.ts</code></span></p>
+        <p class="card-title"><span class="card-title-path">Migrate <code>Root/index.tsx</code> and <code>App.tsx</code> once after consumer migration is complete</span></p>
       </article>
       <article class="card roadmap-card">
         <h2>Clean up dead code once migration is complete</h2>
