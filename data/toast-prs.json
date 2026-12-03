@@ -265,7 +265,7 @@
     "number": 40959,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40959",
     "title": "refactor(predict): migrate place order and claim toasts to design system toast (2/5)",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/predict"
@@ -278,7 +278,7 @@
     "number": 40960,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40960",
     "title": "refactor(predict): migrate action guard and preview sheet toasts to design system toast (3/5)",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/predict"
@@ -291,7 +291,7 @@
     "number": 40961,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40961",
     "title": "refactor(predict): migrate deposit and claim registration toasts to design system toast (4/5)",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/predict"
@@ -374,6 +374,57 @@
     "owners": [
       "@MetaMask/perps"
     ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41197,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41197",
+    "title": "refactor(card): migrate Immersve and contact details toasts to the design system",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/card"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41198,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41198",
+    "title": "refactor(social): migrate Social toasts to the design system",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/social-ai",
+      "@MetaMask/accounts-engineers"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41199,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41199",
+    "title": "refactor(mfa): migrate MFA toasts to the design system",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/accounts-engineers"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41200,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41200",
+    "title": "refactor(predict): migrate PredictNext Event share toast to design system toast",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [],
     "systems": [
       "cl"
     ]
