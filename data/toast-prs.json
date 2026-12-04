@@ -240,7 +240,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40956",
     "title": "refactor: migrate UI/Notification wrappers from BaseNotification to design system Toast",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/engagement"
     ],
@@ -253,7 +253,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40958",
     "title": "refactor(predict): migrate cash out, withdraw and share toasts to design system toast (1/5)",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/predict"
     ],
@@ -266,7 +266,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40959",
     "title": "refactor(predict): migrate place order and claim toasts to design system toast (2/5)",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/predict"
     ],
@@ -279,7 +279,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40960",
     "title": "refactor(predict): migrate action guard and preview sheet toasts to design system toast (3/5)",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/predict"
     ],
@@ -304,7 +304,7 @@
     "number": 40962,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40962",
     "title": "refactor(predict): migrate withdraw and order registration toasts to design system toast (5/5)",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/predict"
@@ -382,8 +382,8 @@
     "number": 41197,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41197",
     "title": "refactor(card): migrate Immersve and contact details toasts to the design system",
-    "draft": true,
-    "state": "OPEN",
+    "draft": false,
+    "state": "MERGED",
     "owners": [
       "@MetaMask/card"
     ],
@@ -395,7 +395,7 @@
     "number": 41198,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41198",
     "title": "refactor(social): migrate Social toasts to the design system",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/social-ai",
@@ -409,8 +409,8 @@
     "number": 41199,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41199",
     "title": "refactor(mfa): migrate MFA toasts to the design system",
-    "draft": true,
-    "state": "OPEN",
+    "draft": false,
+    "state": "MERGED",
     "owners": [
       "@MetaMask/accounts-engineers"
     ],
@@ -422,6 +422,54 @@
     "number": 41200,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41200",
     "title": "refactor(predict): migrate PredictNext Event share toast to design system toast",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41206,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41206",
+    "title": "refactor(money): migrate Money 2-step verification toasts to the design system",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/earn"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41207,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41207",
+    "title": "refactor: migrate Pro subscription, Arc notice, and network banner toasts to the design system",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41307,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41307",
+    "title": "refactor: migrate SRP import and QR sync toasts to the design system",
+    "draft": true,
+    "state": "OPEN",
+    "owners": [
+      "@MetaMask/web3auth"
+    ],
+    "systems": [
+      "cl"
+    ]
+  },
+  {
+    "number": 41316,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41316",
+    "title": "refactor(predict): migrate deposit toasts to design system toast",
     "draft": true,
     "state": "OPEN",
     "owners": [],
