@@ -370,7 +370,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41076",
     "title": "refactor(perps): migrate withdrawal and developer-option toasts to the design-system toast (1/2)",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/perps"
     ],
@@ -457,7 +457,7 @@
     "number": 41307,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41307",
     "title": "refactor: migrate SRP import and QR sync toasts to the design system",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [
       "@MetaMask/web3auth"
@@ -470,7 +470,7 @@
     "number": 41316,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41316",
     "title": "refactor(predict): migrate deposit toasts to design system toast",
-    "draft": true,
+    "draft": false,
     "state": "OPEN",
     "owners": [],
     "systems": [
