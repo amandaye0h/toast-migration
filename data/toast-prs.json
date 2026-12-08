@@ -148,7 +148,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/35298",
     "title": "refactor(toast): migrate perps toasts to the design system (2/2)",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/perps"
     ],
@@ -471,8 +471,10 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41316",
     "title": "refactor(predict): migrate deposit toasts to design system toast",
     "draft": false,
-    "state": "OPEN",
-    "owners": [],
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/predict"
+    ],
     "systems": [
       "cl"
     ]
