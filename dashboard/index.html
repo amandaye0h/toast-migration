@@ -915,30 +915,29 @@
     </header>
 
     <section class="summary" aria-label="Stats">
-      <h2 class="summary-title">Stats</h2>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">components deleted</span>
+          <span class="stat-label">🗑️ components deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
-          <span class="stat-label">PRs merged</span>
+          <span class="stat-label">🟢 PRs merged</span>
         </div>
         <div class="stat">
           <span class="stat-value">−6,456</span>
-          <span class="stat-label">lines deleted</span>
+          <span class="stat-label">📉 lines deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value">142</span>
-          <span class="stat-label">call sites QA’d</span>
+          <span class="stat-label">🐞 call sites QA’d</span>
         </div>
       </div>
     </section>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
-      <button class="tab" role="tab" data-tab="overview" aria-selected="false">Adoption</button>
-      <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
+      <button class="tab" role="tab" data-tab="overview" aria-selected="true">Adoption</button>
+      <button class="tab" role="tab" data-tab="status" aria-selected="false">PRs</button>
       <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Files</button>
     </div>
 
@@ -1762,7 +1761,7 @@
       tab.addEventListener('click', () => setTab(tab.dataset.tab));
     });
 
-    setTab('status');
+    setTab('overview');
 
     window.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
