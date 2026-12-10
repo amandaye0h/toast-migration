@@ -811,7 +811,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .stat-label {
-      font-size: 0.8125rem;
+      font-size: 0.75rem;
       color: var(--muted-foreground);
     }
 
@@ -941,7 +941,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">Legacy deleted</span>
+          <span class="stat-label">Components deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
@@ -953,7 +953,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div class="stat">
           <span class="stat-value">560</span>
-          <span class="stat-label">Screenshots</span>
+          <span class="stat-label">Screenshots uploaded</span>
         </div>
       </div>
     </section>
