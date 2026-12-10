@@ -777,15 +777,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     .summary {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      padding: 1.25rem 1.5rem;
       margin-bottom: 1rem;
-      border-radius: 0.75rem;
-      background: var(--card);
-      color: var(--card-foreground);
-      box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
     }
 
     .summary-title {
@@ -807,6 +799,11 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       gap: 0.25rem;
+      padding: 1.25rem 1.5rem;
+      border-radius: 0.75rem;
+      background: var(--card);
+      color: var(--card-foreground);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
     }
 
     .stat-value {
