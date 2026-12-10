@@ -769,7 +769,7 @@
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      padding: 1.25rem 1.5rem;
+      padding: 1.25rem 1.5rem calc(1.25rem + 2px);
       border-radius: 0.75rem;
       background: var(--card);
       color: var(--card-foreground);
@@ -927,7 +927,7 @@
         </div>
         <div class="stat">
           <span class="stat-value">560</span>
-          <span class="stat-label">Screenshots uploaded</span>
+          <span class="stat-label">Screenshots created</span>
         </div>
       </div>
     </section>
@@ -1486,6 +1486,11 @@
     }
 
     function renderOverview() {
+      const clCallsByArea = {};
+      for (const entry of DATA.componentLibraryToasts || []) {
+        clCallsByArea[entry.area] = (clCallsByArea[entry.area] || 0) + (entry.callCount || 0);
+      }
+
       const tsCallsByArea = {};
       for (const entry of DATA.toastService || []) {
         tsCallsByArea[entry.area] = (tsCallsByArea[entry.area] || 0) + (entry.callCount || 0);
@@ -1505,7 +1510,7 @@
         .reduce((sum, entry) => sum + (entry.usages?.length || 0), 0);
 
       const systemRows = [
-        { label: 'component-library', value: s.componentLibraryToastCalls, fillClass: 'cl' },
+        { label: 'Component-library', value: s.componentLibraryToastCalls, fillClass: 'cl' },
         { label: 'BaseNotification', value: bnConsumerCalls, fillClass: 'bn' },
         { label: 'ToastService', value: s.toastServiceCalls ?? 0, fillClass: 'ts' },
         { label: 'ToasterOverlay', value: s.toasterOverlayCalls ?? 0, fillClass: 'to' },
@@ -1513,12 +1518,16 @@
       ];
 
       const fileRows = [
-        { label: 'component-library', value: s.componentLibraryToastFiles, fillClass: 'cl' },
+        { label: 'Component-library', value: s.componentLibraryToastFiles, fillClass: 'cl' },
         { label: 'BaseNotification', value: s.baseNotificationConsumerFiles ?? 0, fillClass: 'bn' },
         { label: 'ToastService', value: s.toastServiceFiles ?? 0, fillClass: 'ts' },
         { label: 'ToasterOverlay', value: s.toasterOverlayFiles ?? 0, fillClass: 'to' },
         { label: 'MMDS', value: s.mmdsToastFiles ?? 0, fillClass: 'mmds' },
       ];
+
+      const clAreaCalls = Object.entries(clCallsByArea)
+        .map(([label, value]) => ({ label, value }))
+        .sort((a, b) => b.value - a.value);
 
       const tsAreaCalls = Object.entries(tsCallsByArea)
         .map(([label, value]) => ({ label, value }))
@@ -1550,6 +1559,7 @@
         charts.push(chartCard('MMDS', 'Call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
       charts.push(
+        chartCard('Component-library', 'Call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
         chartCard('ToastService', 'Call sites', barChart(tsAreaCalls, { fillClass: 'ts' })),
         chartCard('ToasterOverlay', 'Call sites', barChart(toAreaCalls, { fillClass: 'to' })),
         chartCard('BaseNotification', 'Call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),

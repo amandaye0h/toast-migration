@@ -1512,6 +1512,11 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function renderOverview() {
+      const clCallsByArea = {};
+      for (const entry of DATA.componentLibraryToasts || []) {
+        clCallsByArea[entry.area] = (clCallsByArea[entry.area] || 0) + (entry.callCount || 0);
+      }
+
       const tsCallsByArea = {};
       for (const entry of DATA.toastService || []) {
         tsCallsByArea[entry.area] = (tsCallsByArea[entry.area] || 0) + (entry.callCount || 0);
@@ -1546,6 +1551,10 @@ TEMPLATE = r"""<!DOCTYPE html>
         { label: 'MMDS', value: s.mmdsToastFiles ?? 0, fillClass: 'mmds' },
       ];
 
+      const clAreaCalls = Object.entries(clCallsByArea)
+        .map(([label, value]) => ({ label, value }))
+        .sort((a, b) => b.value - a.value);
+
       const tsAreaCalls = Object.entries(tsCallsByArea)
         .map(([label, value]) => ({ label, value }))
         .sort((a, b) => b.value - a.value);
@@ -1576,6 +1585,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         charts.push(chartCard('MMDS', 'Call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
       charts.push(
+        chartCard('Component-library', 'Call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
         chartCard('ToastService', 'Call sites', barChart(tsAreaCalls, { fillClass: 'ts' })),
         chartCard('ToasterOverlay', 'Call sites', barChart(toAreaCalls, { fillClass: 'to' })),
         chartCard('BaseNotification', 'Call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
