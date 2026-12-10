@@ -992,7 +992,7 @@
       <div class="list" style="gap: 1.5rem;">
         <div>
           <p class="note" style="margin-bottom: 0.75rem;">
-            Files that import <code>toast</code> / <code>Toaster</code> from <code>@metamask/design-system-react-native</code>. Target API for migration. Tests and stories excluded.
+            Files that import <code>toast</code> / <code>Toaster</code> from <code>@metamask/design-system-react-native</code>.
           </p>
           <p class="section-label" id="mmds-count" style="margin-bottom: 0.75rem;"></p>
           <div class="list" id="mmds-list"></div>
@@ -1644,12 +1644,20 @@
         DATA.baseNotificationProducers,
         DATA.baseNotificationConsumers,
         DATA.mmdsToasts,
+        DATA.toastService,
+        DATA.toasterOverlay,
       ]) {
         for (const entry of list || []) {
           const owners = entry.codeowners || [];
           if (!owners.length) hasUnassigned = true;
           for (const owner of owners) labels.add(ownerLabel(owner));
         }
+      }
+      for (const pr of DATA.toastPRs || []) {
+        if (String(pr.state || '').toUpperCase() === 'CLOSED') continue;
+        const owners = pr.owners || [];
+        if (!owners.length) hasUnassigned = true;
+        for (const owner of owners) labels.add(ownerLabel(owner));
       }
       return {
         labels: [...labels].sort((a, b) => a.localeCompare(b)),
