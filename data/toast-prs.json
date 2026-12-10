@@ -549,7 +549,9 @@
     "title": "refactor: drop legacy showToast from ControllerEventToastBridge",
     "draft": false,
     "state": "MERGED",
-    "owners": [],
+    "owners": [
+      "@MetaMask/swaps-engineers"
+    ],
     "systems": [
       "cl"
     ]
@@ -586,7 +588,9 @@
     "title": "test: add stable testID to design-system Toaster for E2E",
     "draft": false,
     "state": "MERGED",
-    "owners": [],
+    "owners": [
+      "@MetaMask/qa"
+    ],
     "systems": [
       "cl"
     ]
@@ -610,7 +614,9 @@
     "title": "refactor(toast): remove legacy Toast provider and mount from Root and App",
     "draft": false,
     "state": "MERGED",
-    "owners": [],
+    "owners": [
+      "@MetaMask/mobile-platform"
+    ],
     "systems": [
       "cl"
     ]
@@ -660,7 +666,9 @@
     "title": "chore: remove legacy toast from ToastModal page object",
     "draft": false,
     "state": "MERGED",
-    "owners": [],
+    "owners": [
+      "@MetaMask/qa"
+    ],
     "systems": [
       "cl"
     ]

@@ -60,8 +60,8 @@
     },
     "toastServiceFiles": 0,
     "toastServiceCalls": 0,
-    "toasterOverlayFiles": 0,
-    "toasterOverlayCalls": 0
+    "toasterOverlayFiles": 1,
+    "toasterOverlayCalls": 1
   },
   "componentLibraryToasts": [],
   "baseNotificationConsumers": [],
@@ -2804,5 +2804,18 @@
     }
   ],
   "toastService": [],
-  "toasterOverlay": []
+  "toasterOverlay": [
+    {
+      "file": "app/components/Nav/App/App.tsx",
+      "area": "Nav/App",
+      "callCount": 1,
+      "calls": [
+        {
+          "line": 1533,
+          "code": "<ToasterOverlay />"
+        }
+      ],
+      "codeowners": []
+    }
+  ]
 }

@@ -956,7 +956,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Adoption</button>
-      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Calls</button>
+      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Files</button>
     </div>
 
     <div class="list-toolbar">
