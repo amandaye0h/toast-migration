@@ -258,7 +258,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       gap: 0.5rem;
       height: 2rem;
       min-width: 9.5rem;
-      max-width: 16rem;
+      max-width: 18rem;
       padding: 0 0.75rem;
       border-radius: var(--radius);
       border: 1px solid var(--input);
@@ -282,7 +282,16 @@ TEMPLATE = r"""<!DOCTYPE html>
       box-shadow: 0 0 0 3px color-mix(in oklab, var(--ring) 50%, transparent);
     }
 
+    .ui-select-label {
+      color: var(--muted-foreground);
+      font-weight: 400;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     .ui-select-value {
+      flex: 1;
+      text-align: left;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -954,17 +963,17 @@ TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
-      <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Adoption</button>
+      <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
       <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Files</button>
     </div>
 
     <div class="list-toolbar">
       <div class="toolbar-filters">
         <div class="sort-group">
-          <span class="sort-label" id="sort-label">Sort</span>
           <div class="ui-select" id="sort-select">
             <button type="button" class="ui-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="sort-label">
+              <span class="ui-select-label" id="sort-label">Sort</span>
               <span class="ui-select-value">Low → high</span>
               <svg class="ui-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -972,9 +981,9 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         <div class="sort-group">
-          <span class="sort-label" id="owner-label">Owner</span>
           <div class="ui-select" id="owner-select">
             <button type="button" class="ui-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="owner-label">
+              <span class="ui-select-label" id="owner-label">Owner</span>
               <span class="ui-select-value">All</span>
               <svg class="ui-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
@@ -982,9 +991,9 @@ TEMPLATE = r"""<!DOCTYPE html>
           </div>
         </div>
         <div class="sort-group">
-          <span class="sort-label" id="pr-label">PR status</span>
           <div class="ui-select" id="pr-select">
             <button type="button" class="ui-select-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="pr-label">
+              <span class="ui-select-label" id="pr-label">PR status</span>
               <span class="ui-select-value">All</span>
               <svg class="ui-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
             </button>
