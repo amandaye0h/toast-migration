@@ -905,6 +905,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .status-pr {
       margin-top: 0.2rem;
       font-size: 0.75rem;
+      line-height: 2;
       color: var(--muted-foreground);
     }
 
@@ -944,19 +945,19 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">🗑️ components deleted</span>
+          <span class="stat-label">Components deleted 🗑️</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
-          <span class="stat-label">🟢 PRs merged</span>
+          <span class="stat-label">PRs merged 🟢</span>
         </div>
         <div class="stat">
           <span class="stat-value">−6,456</span>
-          <span class="stat-label">📉 lines deleted</span>
+          <span class="stat-label">Lines deleted 📉</span>
         </div>
         <div class="stat">
           <span class="stat-value">142</span>
-          <span class="stat-label">🐞 call sites QA’d</span>
+          <span class="stat-label">Call sites QA’d 🐞</span>
         </div>
       </div>
     </section>
