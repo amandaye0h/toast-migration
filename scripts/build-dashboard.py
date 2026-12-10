@@ -942,7 +942,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">Components removed</span>
+          <span class="stat-label">Legacy deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
