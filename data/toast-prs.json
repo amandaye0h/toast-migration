@@ -626,7 +626,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41362",
     "title": "chore(toast): delete legacy component-library Toast",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/design-system-engineers"
     ],
@@ -678,7 +678,7 @@
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41799",
     "title": "chore(toast): remove dead toastRef copy path from MultichainAddressRow",
     "draft": false,
-    "state": "OPEN",
+    "state": "MERGED",
     "owners": [
       "@MetaMask/accounts-engineers"
     ],
