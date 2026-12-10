@@ -855,7 +855,6 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     .status-table {
       width: 100%;
-      table-layout: fixed;
       border-collapse: collapse;
       font-size: 0.8125rem;
     }
