@@ -795,7 +795,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: flex;
       flex-direction: column;
       gap: 0.5rem;
-      padding: 1.25rem 1.5rem;
+      padding: 1.25rem 1.5rem calc(1.25rem + 2px);
       border-radius: 0.75rem;
       background: var(--card);
       color: var(--card-foreground);
