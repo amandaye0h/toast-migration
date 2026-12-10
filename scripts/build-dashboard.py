@@ -1531,7 +1531,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         .reduce((sum, entry) => sum + (entry.usages?.length || 0), 0);
 
       const systemRows = [
-        { label: 'component-library', value: s.componentLibraryToastCalls, fillClass: 'cl' },
+        { label: 'Component-library', value: s.componentLibraryToastCalls, fillClass: 'cl' },
         { label: 'BaseNotification', value: bnConsumerCalls, fillClass: 'bn' },
         { label: 'ToastService', value: s.toastServiceCalls ?? 0, fillClass: 'ts' },
         { label: 'ToasterOverlay', value: s.toasterOverlayCalls ?? 0, fillClass: 'to' },
@@ -1539,7 +1539,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       ];
 
       const fileRows = [
-        { label: 'component-library', value: s.componentLibraryToastFiles, fillClass: 'cl' },
+        { label: 'Component-library', value: s.componentLibraryToastFiles, fillClass: 'cl' },
         { label: 'BaseNotification', value: s.baseNotificationConsumerFiles ?? 0, fillClass: 'bn' },
         { label: 'ToastService', value: s.toastServiceFiles ?? 0, fillClass: 'ts' },
         { label: 'ToasterOverlay', value: s.toasterOverlayFiles ?? 0, fillClass: 'to' },
