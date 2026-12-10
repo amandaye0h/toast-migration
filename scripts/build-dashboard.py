@@ -11,6 +11,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PR_STORE = ROOT / "data" / "toast-prs.json"
+# Tracked PRs whose titles don't follow the "migrate ... toast" pattern.
+EXTRA_TRACKED_PRS = (41799, 37361, 39451, 40017, 41209, 41210, 41313, 41362, 41634, 41642)
 
 
 def _load_scan_toasts():
@@ -709,6 +711,13 @@ TEMPLATE = r"""<!DOCTYPE html>
       letter-spacing: 0.04em;
     }
 
+    .donut-sub {
+      margin-top: 0.15rem;
+      font-size: 0.6875rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted-foreground);
+    }
+
     .donut-legend {
       margin: 0;
       padding: 0;
@@ -802,24 +811,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     .stat-label {
       font-size: 0.8125rem;
       color: var(--muted-foreground);
-    }
-
-    .summary-deleted {
-      margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      font-size: 0.8125rem;
-      color: var(--muted-foreground);
-    }
-
-    .summary-deleted code {
-      font-size: 0.75rem;
-      padding: 0.125rem 0.375rem;
-      border-radius: 0.375rem;
-      border: 1px solid var(--border);
-      color: var(--teal-bright);
     }
 
     .charts-row {
@@ -944,10 +935,10 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">legacy components deleted</span>
+          <span class="stat-label">components deleted</span>
         </div>
         <div class="stat">
-          <span class="stat-value">51</span>
+          <span class="stat-value" id="stat-prs-merged">0</span>
           <span class="stat-label">PRs merged</span>
         </div>
         <div class="stat">
@@ -959,21 +950,12 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="stat-label">call sites QA’d</span>
         </div>
       </div>
-      <p class="summary-deleted">
-        <span>Deleted:</span>
-        <code>BaseNotification</code>
-        <code>ToastService</code>
-        <code>ToasterOverlay</code>
-        <code>Component Library Toast</code>
-      </p>
     </section>
-
-    <div class="charts-row" id="summary-charts"></div>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
-      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Adoption</button>
-      <button class="tab" role="tab" data-tab="overview" aria-selected="false">Overview</button>
+      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Calls</button>
+      <button class="tab" role="tab" data-tab="overview" aria-selected="false">Adoption</button>
     </div>
 
     <div class="list-toolbar">
@@ -1044,6 +1026,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     </section>
 
     <section id="panel-overview" data-panel="overview" hidden>
+      <div class="charts-row" id="summary-charts"></div>
       <div class="charts" id="overview-charts"></div>
     </section>
   </div>
@@ -1324,11 +1307,16 @@ TEMPLATE = r"""<!DOCTYPE html>
       const gradient = total
         ? `conic-gradient(from -90deg, ${stops.join(', ')})`
         : 'var(--muted)';
+      const mmdsRow = rows.find((r) => r.fillClass === 'mmds');
+      const mmdsValue = mmdsRow ? (mmdsRow.value || 0) : 0;
+      const pct = total ? (mmdsValue / total) * 100 : 0;
+      const pctLabel = pct === 100 || pct === 0 ? `${pct.toFixed(0)}%` : `${pct.toFixed(1)}%`;
       return `<div class="donut-layout">
-        <div class="donut" style="background:${gradient}" role="img" aria-label="${esc(unit || 'total')}: ${total}">
+        <div class="donut" style="background:${gradient}" role="img" aria-label="MMDS adoption: ${pctLabel} (${mmdsValue} of ${total} ${esc(unit || 'total')})">
           <div class="donut-hole">
-            <div class="donut-total">${total}</div>
-            ${unit ? `<div class="donut-total-label">${esc(unit)}</div>` : ''}
+            <div class="donut-total">${pctLabel}</div>
+            <div class="donut-total-label">MMDS adoption</div>
+            <div class="donut-sub">${mmdsValue} / ${total}${unit ? ` ${esc(unit)}` : ''}</div>
           </div>
         </div>
         <ul class="donut-legend">${rows.map((r) => `
@@ -1495,8 +1483,29 @@ TEMPLATE = r"""<!DOCTYPE html>
         </tr>`;
       }).join('');
 
+      const systemMaps = [cl, bn, ts, to];
+      const totalCells = systemMaps.map((map) => {
+        const prKeys = new Set();
+        let calls = 0;
+        for (const row of map.values()) {
+          calls += row.calls || 0;
+          for (const pr of row.prs) prKeys.add(pr.number || pr.url);
+        }
+        const callText = calls
+          ? `<div class="status-nums">${calls} call${calls === 1 ? '' : 's'}</div>`
+          : '';
+        return `<td><div class="status-nums">${prKeys.size} PR${prKeys.size === 1 ? '' : 's'}</div>${callText}</td>`;
+      }).join('');
+      const allPrKeys = new Set(
+        systemMaps.flatMap((map) => [...map.values()].flatMap((row) => row.prs.map((pr) => pr.number || pr.url))),
+      );
+      const totalRow = `<tr class="status-total">
+          <th scope="row"><div class="status-owner"><span class="status-nums">Total · ${allPrKeys.size} PR${allPrKeys.size === 1 ? '' : 's'}</span></div></th>
+          ${totalCells}
+        </tr>`;
+
       const tbody = document.querySelector('#status-table tbody');
-      if (tbody) tbody.innerHTML = body || '<tr><td colspan="5" class="status-empty">No CODEOWNERS data.</td></tr>';
+      if (tbody) tbody.innerHTML = body ? body + totalRow : '<tr><td colspan="5" class="status-empty">No CODEOWNERS data.</td></tr>';
     }
 
     function renderOverview() {
@@ -1555,8 +1564,8 @@ TEMPLATE = r"""<!DOCTYPE html>
         .sort((a, b) => b.value - a.value);
 
       document.getElementById('summary-charts').innerHTML = [
-        chartCard('Calls by system', 'Total toast / notification call sites', circleChart(systemRows, { unit: 'calls' })),
-        chartCard('Files by system', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' })),
+        chartCard('Call', 'Total toast / notification call sites', circleChart(systemRows, { unit: 'calls' })),
+        chartCard('Files', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' })),
       ].join('');
 
       const charts = [];
@@ -1622,6 +1631,8 @@ TEMPLATE = r"""<!DOCTYPE html>
         `${entries.length} files · ${s.mmdsToastCalls ?? 0} calls`;
     }
 
+    document.getElementById('stat-prs-merged').textContent =
+      (DATA.toastPRs || []).filter((p) => String(p.state || '').toUpperCase() === 'MERGED').length;
     renderStatus();
     renderOverview();
     renderMmds();
@@ -1802,11 +1813,38 @@ def fetch_toast_prs(author: str = "amandaye0h", repo: str = "MetaMask/metamask-m
     except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
         print(f"Skipping PR status: {exc}")
         return []
-    return [
+    prs = [
         pr
         for pr in json.loads(raw)
         if _is_toast_migration_pr(pr) and str(pr.get("state", "")).upper() != "CLOSED"
     ]
+    seen = {int(pr["number"]) for pr in prs}
+    for number in EXTRA_TRACKED_PRS:
+        if number in seen:
+            continue
+        try:
+            prs.append(_fetch_pr(number, repo))
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            print(f"Skipping PR #{number}: {exc}")
+    return prs
+
+
+def _fetch_pr(number: int, repo: str) -> dict:
+    raw = subprocess.check_output(
+        [
+            "gh",
+            "pr",
+            "view",
+            str(number),
+            "--repo",
+            repo,
+            "--json",
+            "number,title,isDraft,url,files,state",
+        ],
+        text=True,
+        timeout=45,
+    )
+    return json.loads(raw)
 
 
 def _is_toast_migration_pr(pr: dict) -> bool:
