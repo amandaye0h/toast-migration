@@ -245,7 +245,7 @@
       "@MetaMask/engagement"
     ],
     "systems": [
-      "cl"
+      "bn"
     ]
   },
   {
@@ -336,7 +336,7 @@
       "@MetaMask/web3auth"
     ],
     "systems": [
-      "cl"
+      "bn"
     ]
   },
   {
@@ -414,17 +414,6 @@
     "owners": [
       "@MetaMask/accounts-engineers"
     ],
-    "systems": [
-      "cl"
-    ]
-  },
-  {
-    "number": 41200,
-    "url": "https://github.com/MetaMask/metamask-mobile/pull/41200",
-    "title": "refactor(predict): migrate PredictNext Event share toast to design system toast",
-    "draft": true,
-    "state": "OPEN",
-    "owners": [],
     "systems": [
       "cl"
     ]

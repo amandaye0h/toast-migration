@@ -875,21 +875,12 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </header>
 
-    <section class="roadmap" aria-label="Migration plan">
-      <article class="card roadmap-card">
-        <h2>Complete migration</h2>
-        <p class="card-title"><span class="card-title-path">Migrate <code>Root/index.tsx</code> and <code>App.tsx</code> once after consumer migration is complete</span></p>
-      </article>
-      <article class="card roadmap-card">
-        <h2>Clean up dead code once migration is complete</h2>
-        <p class="card-title"><span class="card-title-path">Remove Toast in component-library</span></p>
-      </article>
-    </section>
+    <div class="charts-row" id="summary-charts"></div>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">Status</button>
       <button class="tab" role="tab" data-tab="cl" aria-selected="false">Component-library</button>
-      <button class="tab" role="tab" data-tab="bn" aria-selected="false">NotificationManager</button>
+      <button class="tab" role="tab" data-tab="bn" aria-selected="false">BaseNotification</button>
       <button class="tab" role="tab" data-tab="ts" aria-selected="false">ToastService</button>
       <button class="tab" role="tab" data-tab="to" aria-selected="false">ToasterOverlay</button>
       <button class="tab" role="tab" data-tab="mmds" aria-selected="false">MMDS</button>
@@ -942,6 +933,8 @@ TEMPLATE = r"""<!DOCTYPE html>
               <th>Team</th>
               <th>Component-library</th>
               <th>BaseNotification</th>
+              <th>ToastService</th>
+              <th>ToasterOverlay</th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -964,14 +957,10 @@ TEMPLATE = r"""<!DOCTYPE html>
     <section id="panel-bn" data-panel="bn" hidden>
       <div class="list" style="gap: 1.5rem;">
         <p class="note">
-          Calls to <code>NotificationManager.showSimpleNotification</code> / <code>showTransactionNotification</code>. Queued notifications are rendered through MMDS <code>toast()</code> (see <code>UI/Notification/useNotificationToast</code>).
+          Files that import or render the legacy <code>BaseNotification</code> component. Tests and stories excluded.
         </p>
         <div>
-          <p class="section-label" style="margin-bottom: 0.75rem;">Producers</p>
-          <div class="list" id="bn-producers"></div>
-        </div>
-        <div>
-          <p class="section-label" style="margin-bottom: 0.75rem;">BaseNotification consumers</p>
+          <p class="section-label" id="bn-count" style="margin-bottom: 0.75rem;"></p>
           <div class="list" id="bn-consumers"></div>
         </div>
       </div>
@@ -1358,6 +1347,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           }
           const key = entry.pr.number || entry.pr.url;
           const stored = (DATA.toastPRs || []).find((p) => (p.number || p.url) === key);
+          if (stored?.systems?.length && !stored.systems.includes('cl')) continue;
           const assigned = (stored?.owners || []).filter(Boolean);
           const skipUnassigned = label === 'unassigned' && assigned.length;
           if (key && !skipUnassigned && !row.prs.some((p) => (p.number || p.url) === key)) {
@@ -1371,6 +1361,8 @@ TEMPLATE = r"""<!DOCTYPE html>
         DATA.baseNotificationConsumers || [],
         (e) => e.usages?.length || 0,
       );
+      const ts = tally(DATA.toastService || [], (e) => e.callCount);
+      const to = tally(DATA.toasterOverlay || [], (e) => e.callCount);
       mergePrs(cl, DATA.mmdsToasts);
 
       function applyToastPrs(target, system) {
@@ -1396,8 +1388,10 @@ TEMPLATE = r"""<!DOCTYPE html>
       }
       applyToastPrs(cl, 'cl');
       applyToastPrs(bn, 'bn');
+      applyToastPrs(ts, 'ts');
+      applyToastPrs(to, 'to');
 
-      const labels = [...new Set([...cl.keys(), ...bn.keys()])]
+      const labels = [...new Set([...cl.keys(), ...bn.keys(), ...ts.keys(), ...to.keys()])]
         .sort((a, b) => {
           if (a === 'unassigned') return 1;
           if (b === 'unassigned') return -1;
@@ -1444,16 +1438,24 @@ TEMPLATE = r"""<!DOCTYPE html>
       const body = labels.map((label) => {
         const ownerHtml = label === 'unassigned'
           ? ownerBadges([])
-          : ownerBadges([cl.get(label)?.owner || bn.get(label)?.owner || label]);
+          : ownerBadges([
+              cl.get(label)?.owner ||
+              bn.get(label)?.owner ||
+              ts.get(label)?.owner ||
+              to.get(label)?.owner ||
+              label,
+            ]);
         return `<tr>
           <th scope="row"><div class="status-owner">${ownerHtml}</div></th>
           <td>${cell(cl.get(label), { preferCalls: label === 'unassigned' })}</td>
           <td>${cell(bn.get(label))}</td>
+          <td>${cell(ts.get(label), { preferCalls: label === 'unassigned' })}</td>
+          <td>${cell(to.get(label), { preferCalls: label === 'unassigned' })}</td>
         </tr>`;
       }).join('');
 
       const tbody = document.querySelector('#status-table tbody');
-      if (tbody) tbody.innerHTML = body || '<tr><td colspan="3" class="status-empty">No CODEOWNERS data.</td></tr>';
+      if (tbody) tbody.innerHTML = body || '<tr><td colspan="5" class="status-empty">No CODEOWNERS data.</td></tr>';
     }
 
     function renderOverview() {
@@ -1463,8 +1465,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       }
 
       const bnCallsByArea = {};
-      for (const entry of DATA.baseNotificationProducers || []) {
-        bnCallsByArea[entry.area] = (bnCallsByArea[entry.area] || 0) + (entry.count || 0);
+      for (const entry of DATA.baseNotificationConsumers || []) {
+        bnCallsByArea[entry.area] = (bnCallsByArea[entry.area] || 0) + (entry.usages?.length || 0);
       }
 
       const bnConsumerCalls = (DATA.baseNotificationConsumers || [])
@@ -1506,29 +1508,19 @@ TEMPLATE = r"""<!DOCTYPE html>
         .map(([label, value]) => ({ label, value }))
         .sort((a, b) => b.value - a.value);
 
-      const topFiles = [...(DATA.componentLibraryToasts || [])]
-        .filter((e) => (e.callCount || 0) > 0)
-        .sort((a, b) => b.callCount - a.callCount)
-        .slice(0, 12)
-        .map((e) => ({
-          label: e.file.replace(/^app\/components\//, '').replace(/^app\//, ''),
-          value: e.callCount,
-        }));
+      document.getElementById('summary-charts').innerHTML = [
+        chartCard('Calls by system', 'Total toast / notification call sites', circleChart(systemRows, { unit: 'calls' })),
+        chartCard('Files by system', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' })),
+      ].join('');
 
       const charts = [
-        `<div class="charts-row">
-          ${chartCard('Calls by system', 'Total toast / notification call sites', circleChart(systemRows, { unit: 'calls' }))}
-          ${chartCard('Files by system', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' }))}
-        </div>`,
         chartCard('component-library files by area', 'Where Toast imports live', barChart(clAreaFiles, { fillClass: 'cl' })),
         chartCard('component-library calls by area', 'showToast / ToastService call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
-        chartCard('NotificationManager calls by area', 'NotificationManager producer call sites (routed via MMDS toast)', barChart(bnAreaCalls, { fillClass: 'bn' })),
+        chartCard('BaseNotification calls by area', 'BaseNotification consumer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
       ];
       if (mmdsAreaCalls.length) {
         charts.push(chartCard('MMDS calls by area', 'Design-system toast call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
-      charts.push(chartCard('Top files by call count', 'Highest component-library toast call density', barChart(topFiles, { mono: true, fillClass: 'cl' })));
-
       document.getElementById('overview-charts').innerHTML = charts.join('');
 
       requestAnimationFrame(() => {
@@ -1582,41 +1574,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function renderBn() {
-      const producers = sortedByCalls(DATA.baseNotificationProducers, sortState.bn, (e) => e.count).map((entry) => {
-        const hits = entry.hits.map((h) => {
-          const label = h.title || h.i18nKeys?.[0] || h.code;
-          return `
-            <li>
-              <span class="line">L${h.line}</span> ·
-              <span class="badge warn" style="height:auto;display:inline;">${esc(h.kind)}</span> ·
-              <span class="hint">${esc(label)}</span>${
-                h.description ? ` — ${esc(h.description)}` : ''
-              }
-            </li>`;
-        }).join('');
-        const hay = [
-          entry.file,
-          entry.area,
-          ...(entry.codeowners || []),
-          ...(entry.codeowners || []).map(ownerLabel),
-          ...prHay(entry.pr),
-          ...entry.hits.flatMap((h) => [h.title, h.description, ...(h.i18nKeys || []), h.code]),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return `
-          <article class="card" data-hay="${esc(hay)}" data-owners="${esc(ownerAttr(entry.codeowners))}" data-pr-status="${esc(prFilterValue(entry.pr))}">
-            <div class="badges">
-              <span class="badge">${esc(entry.area)}</span>
-              <span class="badge warn">producer</span>
-              <span class="badge">${entry.count} call${entry.count === 1 ? '' : 's'}</span>
-              ${ownerBadges(entry.codeowners)}
-            </div>
-            ${fileTitle(entry.file, entry.pr)}
-            <ul class="calls">${hits}</ul>
-          </article>`;
-      }).join('');
-
       const consumers = sortedByCalls(DATA.baseNotificationConsumers, sortState.bn, (e) => e.usages?.length).map((entry) => {
         const usages = entry.usages.map((u) =>
           `<li><span class="line">L${u.line}</span> · ${esc(u.code)}</li>`
@@ -1644,7 +1601,10 @@ TEMPLATE = r"""<!DOCTYPE html>
           </article>`;
       }).join('');
 
-      document.getElementById('bn-producers').innerHTML = producers || '<p class="empty">No producers found.</p>';
+      const bnCalls = (DATA.baseNotificationConsumers || [])
+        .reduce((sum, e) => sum + (e.usages?.length || 0), 0);
+      document.getElementById('bn-count').textContent =
+        `${(DATA.baseNotificationConsumers || []).length} files · ${bnCalls} calls`;
       document.getElementById('bn-consumers').innerHTML = consumers || '<p class="empty">No consumers found.</p>';
     }
 
@@ -1947,6 +1907,8 @@ def _inventory_lookups(inventory: dict) -> tuple[dict[str, list[str]], dict[str,
         ("mmdsToasts", "cl"),
         ("baseNotificationProducers", None),
         ("baseNotificationConsumers", "bn"),
+        ("toastService", "ts"),
+        ("toasterOverlay", "to"),
     ):
         for entry in inventory.get(key) or []:
             path = entry.get("file")
@@ -1993,7 +1955,11 @@ def upsert_toast_prs(
             if system:
                 systems.append(system)
         owners = _unique(owners) or list(existing.get("owners") or [])
-        systems = _unique(systems) or list(existing.get("systems") or ["cl"])
+        title = pr.get("title") or existing.get("title") or ""
+        if "basenotification" in str(title).lower():
+            systems = ["bn"]
+        else:
+            systems = _unique(systems) or list(existing.get("systems") or ["cl"])
         by_number[number] = {
             "number": number,
             "url": pr.get("url") or existing.get("url"),
