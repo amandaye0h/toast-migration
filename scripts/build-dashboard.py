@@ -953,7 +953,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         </div>
         <div class="stat">
           <span class="stat-value">560</span>
-          <span class="stat-label">Screenshots uploaded</span>
+          <span class="stat-label">Screenshots created</span>
         </div>
       </div>
     </section>
