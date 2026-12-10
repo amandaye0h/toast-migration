@@ -822,6 +822,14 @@ TEMPLATE = r"""<!DOCTYPE html>
       margin-bottom: 1rem;
     }
 
+    .charts-row .chart-card {
+      padding: 1.5rem 1.1rem;
+    }
+
+    .charts-row .donut-layout {
+      padding-block: 0;
+    }
+
     .charts-row .chart-heading {
       text-align: center;
     }
@@ -847,6 +855,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     .status-table {
       width: 100%;
+      table-layout: fixed;
       border-collapse: collapse;
       font-size: 0.8125rem;
     }
@@ -933,7 +942,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">Components deleted</span>
+          <span class="stat-label">Components removed</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
