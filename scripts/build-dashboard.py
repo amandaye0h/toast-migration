@@ -1934,6 +1934,8 @@ def upsert_toast_prs(
             systems = ["ts"]
         elif "toasteroverlay" in title_lower:
             systems = ["to"]
+        elif "legacy toast" in title_lower or "component-library toast" in title_lower:
+            systems = ["cl"]
         else:
             systems = _unique(systems) or list(existing.get("systems") or ["cl"])
         by_number[number] = {
