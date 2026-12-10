@@ -249,6 +249,19 @@
     ]
   },
   {
+    "number": 40957,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40957",
+    "title": "refactor: remove ToastService (4/4)",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/design-system-engineers"
+    ],
+    "systems": [
+      "ts"
+    ]
+  },
+  {
     "number": 40958,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/40958",
     "title": "refactor(predict): migrate cash out, withdraw and share toasts to design system toast (1/5)",
@@ -323,7 +336,33 @@
       "@MetaMask/swaps-engineers"
     ],
     "systems": [
-      "cl"
+      "ts"
+    ]
+  },
+  {
+    "number": 40967,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40967",
+    "title": "test(assets): drop unused ToastService mock from TokenDetails test (2/4)",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/metamask-assets"
+    ],
+    "systems": [
+      "ts"
+    ]
+  },
+  {
+    "number": 40968,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/40968",
+    "title": "test(confirmations): drop unused ToastService mock from cancel-speedup modal test (3/4)",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/confirmations"
+    ],
+    "systems": [
+      "ts"
     ]
   },
   {
@@ -457,6 +496,19 @@
     ]
   },
   {
+    "number": 41310,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41310",
+    "title": "chore: remove unused BaseNotification component",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/design-system-engineers"
+    ],
+    "systems": [
+      "bn"
+    ]
+  },
+  {
     "number": 41316,
     "url": "https://github.com/MetaMask/metamask-mobile/pull/41316",
     "title": "refactor(predict): migrate deposit toasts to design system toast",
@@ -467,6 +519,30 @@
     ],
     "systems": [
       "cl"
+    ]
+  },
+  {
+    "number": 41361,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41361",
+    "title": "refactor(toast): remove legacy Toast provider and mount from Root and App",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [],
+    "systems": [
+      "to"
+    ]
+  },
+  {
+    "number": 41554,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41554",
+    "title": "refactor(predict): drop ToastService from predictNext test renderer",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "ts"
     ]
   }
 ]

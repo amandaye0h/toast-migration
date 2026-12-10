@@ -758,6 +758,70 @@ TEMPLATE = r"""<!DOCTYPE html>
       gap: 1rem;
     }
 
+    .summary {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-radius: 0.75rem;
+      background: var(--card);
+      color: var(--card-foreground);
+      box-shadow: 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent);
+    }
+
+    .summary-title {
+      margin: 0;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+    }
+
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+      gap: 1rem;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+    }
+
+    .summary-deleted {
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      color: var(--muted-foreground);
+    }
+
+    .summary-deleted code {
+      font-size: 0.75rem;
+      padding: 0.125rem 0.375rem;
+      border-radius: 0.375rem;
+      border: 1px solid var(--border);
+      color: var(--teal-bright);
+    }
+
     .charts-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -875,15 +939,40 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </header>
 
+    <section class="summary" aria-label="Summary">
+      <h2 class="summary-title">Summary</h2>
+      <div class="summary-stats">
+        <div class="stat">
+          <span class="stat-value">4</span>
+          <span class="stat-label">legacy components deleted</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">51</span>
+          <span class="stat-label">PRs merged</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">−6,456</span>
+          <span class="stat-label">lines deleted</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">142</span>
+          <span class="stat-label">call sites QA’d</span>
+        </div>
+      </div>
+      <p class="summary-deleted">
+        <span>Deleted:</span>
+        <code>BaseNotification</code>
+        <code>ToastService</code>
+        <code>ToasterOverlay</code>
+        <code>Component Library Toast</code>
+      </p>
+    </section>
+
     <div class="charts-row" id="summary-charts"></div>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
-      <button class="tab" role="tab" data-tab="status" aria-selected="true">Status</button>
-      <button class="tab" role="tab" data-tab="cl" aria-selected="false">Component-library</button>
-      <button class="tab" role="tab" data-tab="bn" aria-selected="false">BaseNotification</button>
-      <button class="tab" role="tab" data-tab="ts" aria-selected="false">ToastService</button>
-      <button class="tab" role="tab" data-tab="to" aria-selected="false">ToasterOverlay</button>
-      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">MMDS</button>
+      <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
+      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">MMDS Adoption</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Overview</button>
     </div>
 
@@ -942,30 +1031,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </section>
 
-    <section id="panel-cl" data-panel="cl" hidden>
-      <div class="list" style="gap: 1.5rem;">
-        <div>
-          <p class="note" style="margin-bottom: 0.75rem;">
-            Files that import <code>component-library/components/Toast</code> or call <code>ToastService.showToast</code>. Tests and stories excluded.
-          </p>
-          <p class="section-label" id="cl-count" style="margin-bottom: 0.75rem;"></p>
-          <div class="list" id="cl-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-bn" data-panel="bn" hidden>
-      <div class="list" style="gap: 1.5rem;">
-        <p class="note">
-          Files that import or render the legacy <code>BaseNotification</code> component. Tests and stories excluded.
-        </p>
-        <div>
-          <p class="section-label" id="bn-count" style="margin-bottom: 0.75rem;"></p>
-          <div class="list" id="bn-consumers"></div>
-        </div>
-      </div>
-    </section>
-
     <section id="panel-mmds" data-panel="mmds" hidden>
       <div class="list" style="gap: 1.5rem;">
         <div>
@@ -974,30 +1039,6 @@ TEMPLATE = r"""<!DOCTYPE html>
           </p>
           <p class="section-label" id="mmds-count" style="margin-bottom: 0.75rem;"></p>
           <div class="list" id="mmds-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-ts" data-panel="ts" hidden>
-      <div class="list" style="gap: 1.5rem;">
-        <div>
-          <p class="note" style="margin-bottom: 0.75rem;">
-            Files that import <code>ToastService</code> or call <code>ToastService.showToast</code>. Tests and stories excluded.
-          </p>
-          <p class="section-label" id="ts-count" style="margin-bottom: 0.75rem;"></p>
-          <div class="list" id="ts-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="panel-to" data-panel="to" hidden>
-      <div class="list" style="gap: 1.5rem;">
-        <div>
-          <p class="note" style="margin-bottom: 0.75rem;">
-            Files that import or render <code>ToasterOverlay</code> (mounted in <code>Nav/App</code>). Tests and stories excluded.
-          </p>
-          <p class="section-label" id="to-count" style="margin-bottom: 0.75rem;"></p>
-          <div class="list" id="to-list"></div>
         </div>
       </div>
     </section>
@@ -1513,14 +1554,15 @@ TEMPLATE = r"""<!DOCTYPE html>
         chartCard('Files by system', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' })),
       ].join('');
 
-      const charts = [
-        chartCard('component-library files by area', 'Where Toast imports live', barChart(clAreaFiles, { fillClass: 'cl' })),
-        chartCard('component-library calls by area', 'showToast / ToastService call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
-        chartCard('BaseNotification calls by area', 'BaseNotification consumer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
-      ];
+      const charts = [];
       if (mmdsAreaCalls.length) {
         charts.push(chartCard('MMDS calls by area', 'Design-system toast call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
+      charts.push(
+        chartCard('component-library files by area', 'Where Toast imports live', barChart(clAreaFiles, { fillClass: 'cl' })),
+        chartCard('component-library calls by area', 'showToast / ToastService call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
+        chartCard('BaseNotification calls by area', 'BaseNotification consumer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
+      );
       document.getElementById('overview-charts').innerHTML = charts.join('');
 
       requestAnimationFrame(() => {
@@ -1532,7 +1574,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       });
     }
 
-    const sortState = { cl: 'asc', bn: 'asc', ts: 'asc', to: 'asc', mmds: 'asc' };
+
+    const sortState = { mmds: 'asc' };
 
     function sortedByCalls(entries, dir, countOf) {
       return [...entries].sort((a, b) => {
@@ -1540,109 +1583,6 @@ TEMPLATE = r"""<!DOCTYPE html>
         if (diff !== 0) return dir === 'asc' ? diff : -diff;
         return String(a.file || '').localeCompare(String(b.file || ''));
       });
-    }
-
-    function renderCl() {
-      const cards = sortedByCalls(DATA.componentLibraryToasts, sortState.cl, (e) => e.callCount).map((entry) => {
-        const hay = [
-          entry.file,
-          entry.area,
-          entry.role,
-          entry.via,
-          ...(entry.codeowners || []),
-          ...(entry.codeowners || []).map(ownerLabel),
-          ...prHay(entry.pr),
-          ...entry.calls.map((c) => `${c.hint} ${c.code}`),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return `
-          <article class="card" data-hay="${esc(hay)}" data-owners="${esc(ownerAttr(entry.codeowners))}" data-pr-status="${esc(prFilterValue(entry.pr))}">
-            <div class="badges">
-              <span class="badge">${esc(entry.area)}</span>
-              <span class="badge">${entry.callCount} call${entry.callCount === 1 ? '' : 's'}</span>
-              ${ownerBadges(entry.codeowners)}
-            </div>
-            ${fileTitle(entry.file, entry.pr)}
-            ${callList(entry.calls)}
-          </article>`;
-      }).join('');
-
-      document.getElementById('cl-list').innerHTML = cards || '<p class="empty">No matches.</p>';
-      document.getElementById('cl-count').textContent =
-        `${DATA.componentLibraryToasts.length} files · ${s.componentLibraryToastCalls} calls`;
-    }
-
-    function renderBn() {
-      const consumers = sortedByCalls(DATA.baseNotificationConsumers, sortState.bn, (e) => e.usages?.length).map((entry) => {
-        const usages = entry.usages.map((u) =>
-          `<li><span class="line">L${u.line}</span> · ${esc(u.code)}</li>`
-        ).join('');
-        const hay = [
-          entry.file,
-          entry.area,
-          entry.kind,
-          ...(entry.codeowners || []),
-          ...(entry.codeowners || []).map(ownerLabel),
-          ...prHay(entry.pr),
-          ...entry.usages.map((u) => u.code),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return `
-          <article class="card" data-hay="${esc(hay)}" data-owners="${esc(ownerAttr(entry.codeowners))}" data-pr-status="${esc(prFilterValue(entry.pr))}">
-            <div class="badges">
-              <span class="badge">${esc(entry.area)}</span>
-              <span class="badge outline">${esc(entry.kind)}</span>
-              ${ownerBadges(entry.codeowners)}
-            </div>
-            ${fileTitle(entry.file, entry.pr)}
-            <ul class="calls">${usages}</ul>
-          </article>`;
-      }).join('');
-
-      const bnCalls = (DATA.baseNotificationConsumers || [])
-        .reduce((sum, e) => sum + (e.usages?.length || 0), 0);
-      document.getElementById('bn-count').textContent =
-        `${(DATA.baseNotificationConsumers || []).length} files · ${bnCalls} calls`;
-      document.getElementById('bn-consumers').innerHTML = consumers || '<p class="empty">No consumers found.</p>';
-    }
-
-    function renderSimpleSystem(tab, entries, listId, countId, emptyText) {
-      const sorted = sortedByCalls(entries || [], sortState[tab], (e) => e.callCount);
-      const cards = sorted.map((entry) => {
-        const hay = [
-          entry.file,
-          entry.area,
-          ...(entry.codeowners || []),
-          ...(entry.codeowners || []).map(ownerLabel),
-          ...prHay(entry.pr),
-          ...entry.calls.map((c) => c.code),
-        ]
-          .join(' ')
-          .toLowerCase();
-        return `
-          <article class="card" data-hay="${esc(hay)}" data-owners="${esc(ownerAttr(entry.codeowners))}" data-pr-status="${esc(prFilterValue(entry.pr))}">
-            <div class="badges">
-              <span class="badge">${esc(entry.area)}</span>
-              <span class="badge">${entry.callCount} call${entry.callCount === 1 ? '' : 's'}</span>
-              ${ownerBadges(entry.codeowners)}
-            </div>
-            ${fileTitle(entry.file, entry.pr)}
-            ${callList(entry.calls)}
-          </article>`;
-      }).join('');
-      const totalCalls = sorted.reduce((sum, e) => sum + (e.callCount || 0), 0);
-      document.getElementById(listId).innerHTML = cards || `<p class="empty">${esc(emptyText)}</p>`;
-      document.getElementById(countId).textContent = `${sorted.length} files · ${totalCalls} calls`;
-    }
-
-    function renderTs() {
-      renderSimpleSystem('ts', DATA.toastService, 'ts-list', 'ts-count', 'No ToastService usages found.');
-    }
-
-    function renderTo() {
-      renderSimpleSystem('to', DATA.toasterOverlay, 'to-list', 'to-count', 'No ToasterOverlay usages found.');
     }
 
     function renderMmds() {
@@ -1679,10 +1619,6 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     renderStatus();
     renderOverview();
-    renderCl();
-    renderBn();
-    renderTs();
-    renderTo();
     renderMmds();
 
     document.addEventListener('click', async (event) => {
@@ -1772,11 +1708,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       if (!tab || tab === 'overview' || tab === 'status') return;
       sortState[tab] = dir;
       sortSelect?.setValue(dir);
-      if (tab === 'cl') renderCl();
-      else if (tab === 'bn') renderBn();
-      else if (tab === 'ts') renderTs();
-      else if (tab === 'to') renderTo();
-      else if (tab === 'mmds') renderMmds();
+      if (tab === 'mmds') renderMmds();
       applyFilter();
     }
 
@@ -1792,10 +1724,6 @@ TEMPLATE = r"""<!DOCTYPE html>
     document.getElementById('reset-filters')?.addEventListener('click', () => {
       ownerSelect?.setValue('');
       prSelect?.setValue('');
-      sortState.cl = 'asc';
-      sortState.bn = 'asc';
-      sortState.ts = 'asc';
-      sortState.to = 'asc';
       sortState.mmds = 'asc';
       const tab = document.querySelector('.tab[aria-selected="true"]')?.dataset.tab;
       if (tab && tab !== 'overview' && tab !== 'status') {
@@ -1956,8 +1884,13 @@ def upsert_toast_prs(
                 systems.append(system)
         owners = _unique(owners) or list(existing.get("owners") or [])
         title = pr.get("title") or existing.get("title") or ""
-        if "basenotification" in str(title).lower():
+        title_lower = str(title).lower()
+        if "basenotification" in title_lower:
             systems = ["bn"]
+        elif "toastservice" in title_lower:
+            systems = ["ts"]
+        elif "toasteroverlay" in title_lower:
+            systems = ["to"]
         else:
             systems = _unique(systems) or list(existing.get("systems") or ["cl"])
         by_number[number] = {
