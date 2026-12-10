@@ -1321,7 +1321,6 @@ TEMPLATE = r"""<!DOCTYPE html>
         <div class="donut" style="background:${gradient}" role="img" aria-label="MMDS adoption: ${pctLabel} (${mmdsValue} of ${total} ${esc(unit || 'total')})">
           <div class="donut-hole">
             <div class="donut-total">${pctLabel}</div>
-            <div class="donut-sub">${mmdsValue} / ${total}${unit ? ` ${esc(unit)}` : ''}</div>
           </div>
         </div>
         <ul class="donut-legend">${rows.map((r) => `
