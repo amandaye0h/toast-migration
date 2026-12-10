@@ -29,7 +29,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark" />
   <title>Toast Migration</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍞</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -972,7 +972,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
-      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">MMDS Adoption</button>
+      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Adoption</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Overview</button>
     </div>
 
@@ -1296,7 +1296,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function barChart(rows, { mono = false, fillClass = 'cl' } = {}) {
-      if (!rows.length) return '<p class="empty">No data.</p>';
+      if (!rows.length) return '<p class="empty">None</p>';
       const max = Math.max(...rows.map((r) => r.value), 1);
       return `<div class="bar-chart">${rows.map((r) => `
         <div class="bar-row" title="${esc(r.label)}: ${r.value}">
@@ -1311,7 +1311,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     const FILL_COLORS = { cl: 'var(--cl)', bn: 'var(--bn)', mmds: 'var(--mmds)', ts: 'var(--ts)', to: 'var(--to)' };
 
     function circleChart(rows, { unit = '' } = {}) {
-      if (!rows.length) return '<p class="empty">No data.</p>';
+      if (!rows.length) return '<p class="empty">None</p>';
       const total = rows.reduce((sum, r) => sum + (r.value || 0), 0);
       let cursor = 0;
       const stops = rows.map((r) => {
@@ -1500,9 +1500,14 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function renderOverview() {
-      const clCallsByArea = {};
-      for (const entry of DATA.componentLibraryToasts || []) {
-        clCallsByArea[entry.area] = (clCallsByArea[entry.area] || 0) + (entry.callCount || 0);
+      const tsCallsByArea = {};
+      for (const entry of DATA.toastService || []) {
+        tsCallsByArea[entry.area] = (tsCallsByArea[entry.area] || 0) + (entry.callCount || 0);
+      }
+
+      const toCallsByArea = {};
+      for (const entry of DATA.toasterOverlay || []) {
+        toCallsByArea[entry.area] = (toCallsByArea[entry.area] || 0) + (entry.callCount || 0);
       }
 
       const bnCallsByArea = {};
@@ -1529,11 +1534,11 @@ TEMPLATE = r"""<!DOCTYPE html>
         { label: 'MMDS', value: s.mmdsToastFiles ?? 0, fillClass: 'mmds' },
       ];
 
-      const clAreaFiles = Object.entries(s.componentLibraryByArea || {})
+      const tsAreaCalls = Object.entries(tsCallsByArea)
         .map(([label, value]) => ({ label, value }))
         .sort((a, b) => b.value - a.value);
 
-      const clAreaCalls = Object.entries(clCallsByArea)
+      const toAreaCalls = Object.entries(toCallsByArea)
         .map(([label, value]) => ({ label, value }))
         .sort((a, b) => b.value - a.value);
 
@@ -1559,8 +1564,8 @@ TEMPLATE = r"""<!DOCTYPE html>
         charts.push(chartCard('MMDS calls by area', 'Design-system toast call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
       charts.push(
-        chartCard('component-library files by area', 'Where Toast imports live', barChart(clAreaFiles, { fillClass: 'cl' })),
-        chartCard('component-library calls by area', 'showToast / ToastService call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
+        chartCard('ToastService calls by area', 'ToastService call sites', barChart(tsAreaCalls, { fillClass: 'ts' })),
+        chartCard('ToasterOverlay calls by area', 'ToasterOverlay call sites', barChart(toAreaCalls, { fillClass: 'to' })),
         chartCard('BaseNotification calls by area', 'BaseNotification consumer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
       );
       document.getElementById('overview-charts').innerHTML = charts.join('');
