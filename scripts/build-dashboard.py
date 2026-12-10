@@ -817,6 +817,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1rem;
+      margin-bottom: 1rem;
     }
 
     .charts-row .chart-heading {
@@ -930,8 +931,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       </div>
     </header>
 
-    <section class="summary" aria-label="Summary">
-      <h2 class="summary-title">Summary</h2>
+    <section class="summary" aria-label="Stats">
+      <h2 class="summary-title">Stats</h2>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
@@ -954,8 +955,8 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">PRs</button>
-      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Calls</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Adoption</button>
+      <button class="tab" role="tab" data-tab="mmds" aria-selected="false">Calls</button>
     </div>
 
     <div class="list-toolbar">
@@ -1315,7 +1316,6 @@ TEMPLATE = r"""<!DOCTYPE html>
         <div class="donut" style="background:${gradient}" role="img" aria-label="MMDS adoption: ${pctLabel} (${mmdsValue} of ${total} ${esc(unit || 'total')})">
           <div class="donut-hole">
             <div class="donut-total">${pctLabel}</div>
-            <div class="donut-total-label">MMDS adoption</div>
             <div class="donut-sub">${mmdsValue} / ${total}${unit ? ` ${esc(unit)}` : ''}</div>
           </div>
         </div>
