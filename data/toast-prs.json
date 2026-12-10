@@ -71,7 +71,7 @@
     "draft": false,
     "state": "MERGED",
     "owners": [
-      "@MetaMask/earn"
+      "@MetaMask/money-account"
     ],
     "systems": [
       "cl"
@@ -84,7 +84,7 @@
     "draft": false,
     "state": "MERGED",
     "owners": [
-      "@MetaMask/earn"
+      "@MetaMask/money-account"
     ],
     "systems": [
       "cl"
@@ -245,7 +245,7 @@
       "@MetaMask/engagement"
     ],
     "systems": [
-      "bn"
+      "cl"
     ]
   },
   {
@@ -336,7 +336,7 @@
       "@MetaMask/web3auth"
     ],
     "systems": [
-      "bn"
+      "cl"
     ]
   },
   {
@@ -436,7 +436,8 @@
     "draft": false,
     "state": "MERGED",
     "owners": [
-      "@MetaMask/earn"
+      "@MetaMask/mfa-team",
+      "@MetaMask/money-account"
     ],
     "systems": [
       "cl"

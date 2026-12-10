@@ -60,6 +60,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       --cl: #B8A4E8;
       --bn: #F1BC8E;
       --mmds: #98C379;
+      --ts: #E06C75;
+      --to: #8CD6E5;
     }
 
     * { box-sizing: border-box; }
@@ -648,6 +650,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .bar-fill.cl { background: var(--cl); }
     .bar-fill.bn { background: var(--bn); }
     .bar-fill.mmds { background: var(--mmds); }
+    .bar-fill.ts { background: var(--ts); }
+    .bar-fill.to { background: var(--to); }
 
     .bar-value {
       min-width: 1.75rem;
@@ -733,6 +737,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .donut-swatch.cl { background: var(--cl); }
     .donut-swatch.bn { background: var(--bn); }
     .donut-swatch.mmds { background: var(--mmds); }
+    .donut-swatch.ts { background: var(--ts); }
+    .donut-swatch.to { background: var(--to); }
 
     .donut-legend-label {
       font-size: 0.75rem;
@@ -883,7 +889,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     <div class="tabs" role="tablist" aria-label="Toast systems">
       <button class="tab" role="tab" data-tab="status" aria-selected="true">Status</button>
       <button class="tab" role="tab" data-tab="cl" aria-selected="false">Component-library</button>
-      <button class="tab" role="tab" data-tab="bn" aria-selected="false">BaseNotification</button>
+      <button class="tab" role="tab" data-tab="bn" aria-selected="false">NotificationManager</button>
+      <button class="tab" role="tab" data-tab="ts" aria-selected="false">ToastService</button>
+      <button class="tab" role="tab" data-tab="to" aria-selected="false">ToasterOverlay</button>
       <button class="tab" role="tab" data-tab="mmds" aria-selected="false">MMDS</button>
       <button class="tab" role="tab" data-tab="overview" aria-selected="false">Overview</button>
     </div>
@@ -956,14 +964,14 @@ TEMPLATE = r"""<!DOCTYPE html>
     <section id="panel-bn" data-panel="bn" hidden>
       <div class="list" style="gap: 1.5rem;">
         <p class="note">
-          Legacy notification queue rendered via <code>BaseNotification</code>. Producers enqueue with <code>NotificationManager</code>; consumers render the component.
+          Calls to <code>NotificationManager.showSimpleNotification</code> / <code>showTransactionNotification</code>. Queued notifications are rendered through MMDS <code>toast()</code> (see <code>UI/Notification/useNotificationToast</code>).
         </p>
         <div>
           <p class="section-label" style="margin-bottom: 0.75rem;">Producers</p>
           <div class="list" id="bn-producers"></div>
         </div>
         <div>
-          <p class="section-label" style="margin-bottom: 0.75rem;">Consumers</p>
+          <p class="section-label" style="margin-bottom: 0.75rem;">BaseNotification consumers</p>
           <div class="list" id="bn-consumers"></div>
         </div>
       </div>
@@ -977,6 +985,30 @@ TEMPLATE = r"""<!DOCTYPE html>
           </p>
           <p class="section-label" id="mmds-count" style="margin-bottom: 0.75rem;"></p>
           <div class="list" id="mmds-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-ts" data-panel="ts" hidden>
+      <div class="list" style="gap: 1.5rem;">
+        <div>
+          <p class="note" style="margin-bottom: 0.75rem;">
+            Files that import <code>ToastService</code> or call <code>ToastService.showToast</code>. Tests and stories excluded.
+          </p>
+          <p class="section-label" id="ts-count" style="margin-bottom: 0.75rem;"></p>
+          <div class="list" id="ts-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-to" data-panel="to" hidden>
+      <div class="list" style="gap: 1.5rem;">
+        <div>
+          <p class="note" style="margin-bottom: 0.75rem;">
+            Files that import or render <code>ToasterOverlay</code> (mounted in <code>Nav/App</code>). Tests and stories excluded.
+          </p>
+          <p class="section-label" id="to-count" style="margin-bottom: 0.75rem;"></p>
+          <div class="list" id="to-list"></div>
         </div>
       </div>
     </section>
@@ -1246,7 +1278,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         </div>`).join('')}</div>`;
     }
 
-    const FILL_COLORS = { cl: 'var(--cl)', bn: 'var(--bn)', mmds: 'var(--mmds)' };
+    const FILL_COLORS = { cl: 'var(--cl)', bn: 'var(--bn)', mmds: 'var(--mmds)', ts: 'var(--ts)', to: 'var(--to)' };
 
     function circleChart(rows, { unit = '' } = {}) {
       if (!rows.length) return '<p class="empty">No data.</p>';
@@ -1435,15 +1467,22 @@ TEMPLATE = r"""<!DOCTYPE html>
         bnCallsByArea[entry.area] = (bnCallsByArea[entry.area] || 0) + (entry.count || 0);
       }
 
+      const bnConsumerCalls = (DATA.baseNotificationConsumers || [])
+        .reduce((sum, entry) => sum + (entry.usages?.length || 0), 0);
+
       const systemRows = [
         { label: 'component-library', value: s.componentLibraryToastCalls, fillClass: 'cl' },
-        { label: 'BaseNotification', value: s.baseNotificationProducerCalls, fillClass: 'bn' },
+        { label: 'BaseNotification', value: bnConsumerCalls, fillClass: 'bn' },
+        { label: 'ToastService', value: s.toastServiceCalls ?? 0, fillClass: 'ts' },
+        { label: 'ToasterOverlay', value: s.toasterOverlayCalls ?? 0, fillClass: 'to' },
         { label: 'MMDS', value: s.mmdsToastCalls ?? 0, fillClass: 'mmds' },
       ];
 
       const fileRows = [
         { label: 'component-library', value: s.componentLibraryToastFiles, fillClass: 'cl' },
-        { label: 'BaseNotification', value: s.baseNotificationProducerFiles, fillClass: 'bn' },
+        { label: 'BaseNotification', value: s.baseNotificationConsumerFiles ?? 0, fillClass: 'bn' },
+        { label: 'ToastService', value: s.toastServiceFiles ?? 0, fillClass: 'ts' },
+        { label: 'ToasterOverlay', value: s.toasterOverlayFiles ?? 0, fillClass: 'to' },
         { label: 'MMDS', value: s.mmdsToastFiles ?? 0, fillClass: 'mmds' },
       ];
 
@@ -1483,7 +1522,7 @@ TEMPLATE = r"""<!DOCTYPE html>
         </div>`,
         chartCard('component-library files by area', 'Where Toast imports live', barChart(clAreaFiles, { fillClass: 'cl' })),
         chartCard('component-library calls by area', 'showToast / ToastService call sites', barChart(clAreaCalls, { fillClass: 'cl' })),
-        chartCard('BaseNotification calls by area', 'NotificationManager producer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
+        chartCard('NotificationManager calls by area', 'NotificationManager producer call sites (routed via MMDS toast)', barChart(bnAreaCalls, { fillClass: 'bn' })),
       ];
       if (mmdsAreaCalls.length) {
         charts.push(chartCard('MMDS calls by area', 'Design-system toast call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
@@ -1501,7 +1540,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       });
     }
 
-    const sortState = { cl: 'asc', bn: 'asc', mmds: 'asc' };
+    const sortState = { cl: 'asc', bn: 'asc', ts: 'asc', to: 'asc', mmds: 'asc' };
 
     function sortedByCalls(entries, dir, countOf) {
       return [...entries].sort((a, b) => {
@@ -1609,6 +1648,43 @@ TEMPLATE = r"""<!DOCTYPE html>
       document.getElementById('bn-consumers').innerHTML = consumers || '<p class="empty">No consumers found.</p>';
     }
 
+    function renderSimpleSystem(tab, entries, listId, countId, emptyText) {
+      const sorted = sortedByCalls(entries || [], sortState[tab], (e) => e.callCount);
+      const cards = sorted.map((entry) => {
+        const hay = [
+          entry.file,
+          entry.area,
+          ...(entry.codeowners || []),
+          ...(entry.codeowners || []).map(ownerLabel),
+          ...prHay(entry.pr),
+          ...entry.calls.map((c) => c.code),
+        ]
+          .join(' ')
+          .toLowerCase();
+        return `
+          <article class="card" data-hay="${esc(hay)}" data-owners="${esc(ownerAttr(entry.codeowners))}" data-pr-status="${esc(prFilterValue(entry.pr))}">
+            <div class="badges">
+              <span class="badge">${esc(entry.area)}</span>
+              <span class="badge">${entry.callCount} call${entry.callCount === 1 ? '' : 's'}</span>
+              ${ownerBadges(entry.codeowners)}
+            </div>
+            ${fileTitle(entry.file, entry.pr)}
+            ${callList(entry.calls)}
+          </article>`;
+      }).join('');
+      const totalCalls = sorted.reduce((sum, e) => sum + (e.callCount || 0), 0);
+      document.getElementById(listId).innerHTML = cards || `<p class="empty">${esc(emptyText)}</p>`;
+      document.getElementById(countId).textContent = `${sorted.length} files · ${totalCalls} calls`;
+    }
+
+    function renderTs() {
+      renderSimpleSystem('ts', DATA.toastService, 'ts-list', 'ts-count', 'No ToastService usages found.');
+    }
+
+    function renderTo() {
+      renderSimpleSystem('to', DATA.toasterOverlay, 'to-list', 'to-count', 'No ToasterOverlay usages found.');
+    }
+
     function renderMmds() {
       const entries = sortedByCalls(DATA.mmdsToasts || [], sortState.mmds, (e) => e.callCount);
       const cards = entries.map((entry) => {
@@ -1645,6 +1721,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     renderOverview();
     renderCl();
     renderBn();
+    renderTs();
+    renderTo();
     renderMmds();
 
     document.addEventListener('click', async (event) => {
@@ -1736,6 +1814,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       sortSelect?.setValue(dir);
       if (tab === 'cl') renderCl();
       else if (tab === 'bn') renderBn();
+      else if (tab === 'ts') renderTs();
+      else if (tab === 'to') renderTo();
       else if (tab === 'mmds') renderMmds();
       applyFilter();
     }
@@ -1754,6 +1834,8 @@ TEMPLATE = r"""<!DOCTYPE html>
       prSelect?.setValue('');
       sortState.cl = 'asc';
       sortState.bn = 'asc';
+      sortState.ts = 'asc';
+      sortState.to = 'asc';
       sortState.mmds = 'asc';
       const tab = document.querySelector('.tab[aria-selected="true"]')?.dataset.tab;
       if (tab && tab !== 'overview' && tab !== 'status') {

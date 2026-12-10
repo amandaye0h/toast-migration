@@ -30,6 +30,7 @@ EXCLUDE_TOAST_PREFIXES = (
     "app/component-library/components/Toast/",
     "app/core/ToastService/",
 )
+TOASTER_OVERLAY_PREFIX = "app/components/Nav/App/ToasterOverlay/"
 BN_INFRA_PREFIXES = (
     "app/core/NotificationManager",
     "app/actions/notification",
@@ -371,6 +372,73 @@ def scan_mmds_toasts(app_root: Path) -> list[dict]:
     return sorted(entries, key=lambda e: (-e["callCount"], e["file"]))
 
 
+def scan_toast_service(app_root: Path) -> list[dict]:
+    """Files that import ToastService or call ToastService.showToast."""
+    entries: list[dict] = []
+    for path in app_root.rglob("*"):
+        if not path.is_file() or should_skip(path):
+            continue
+        rel = str(path.relative_to(app_root.parent))
+        if rel.startswith("app/core/ToastService/"):
+            continue
+        text = path.read_text(errors="ignore")
+        has_service = "ToastService" in text and (
+            "ToastService.showToast" in text
+            or bool(re.search(r"from\s+['\"][^'\"]*ToastService", text))
+        )
+        if not has_service:
+            continue
+        calls = []
+        for i, line in enumerate(text.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith(("//", "*", "/*")):
+                continue
+            if "ToastService.showToast" in line:
+                calls.append({"line": i, "code": stripped[:180]})
+        entries.append(
+            {
+                "file": rel,
+                "area": area_of(rel),
+                "callCount": len(calls),
+                "calls": calls,
+            }
+        )
+    return sorted(entries, key=lambda e: (-e["callCount"], e["file"]))
+
+
+def scan_toaster_overlay(app_root: Path) -> list[dict]:
+    """Files that import or render ToasterOverlay."""
+    entries: list[dict] = []
+    for path in app_root.rglob("*"):
+        if not path.is_file() or should_skip(path):
+            continue
+        rel = str(path.relative_to(app_root.parent))
+        if rel.startswith(TOASTER_OVERLAY_PREFIX):
+            continue
+        text = path.read_text(errors="ignore")
+        if "ToasterOverlay" not in text:
+            continue
+        calls = []
+        has_import = bool(re.search(r"from\s+['\"][^'\"]*ToasterOverlay['\"]", text))
+        for i, line in enumerate(text.splitlines(), 1):
+            stripped = line.strip()
+            if stripped.startswith(("//", "*", "/*")):
+                continue
+            if re.search(r"<ToasterOverlay(?:\s|/|>)", line):
+                calls.append({"line": i, "code": stripped[:180]})
+        if not (has_import or calls):
+            continue
+        entries.append(
+            {
+                "file": rel,
+                "area": area_of(rel),
+                "callCount": len(calls),
+                "calls": calls,
+            }
+        )
+    return sorted(entries, key=lambda e: (-e["callCount"], e["file"]))
+
+
 def build_inventory(mobile_root: Path) -> dict:
     app_root = mobile_root / "app"
     if not app_root.is_dir():
@@ -380,12 +448,16 @@ def build_inventory(mobile_root: Path) -> dict:
     bn_consumers = scan_base_notification_consumers(app_root)
     bn_producers = scan_base_notification_producers(app_root)
     mmds = scan_mmds_toasts(app_root)
+    toast_service = scan_toast_service(app_root)
+    toaster_overlay = scan_toaster_overlay(app_root)
 
     codeowners = load_codeowners(mobile_root)
     attach_codeowners(cl, codeowners)
     attach_codeowners(bn_consumers, codeowners)
     attach_codeowners(bn_producers, codeowners)
     attach_codeowners(mmds, codeowners)
+    attach_codeowners(toast_service, codeowners)
+    attach_codeowners(toaster_overlay, codeowners)
 
     return {
         "sourceRepo": "metamask-mobile",
@@ -403,11 +475,17 @@ def build_inventory(mobile_root: Path) -> dict:
             "mmdsToastFiles": len(mmds),
             "mmdsToastCalls": sum(e["callCount"] for e in mmds),
             "mmdsByArea": dict(Counter(e["area"] for e in mmds).most_common()),
+            "toastServiceFiles": len(toast_service),
+            "toastServiceCalls": sum(e["callCount"] for e in toast_service),
+            "toasterOverlayFiles": len(toaster_overlay),
+            "toasterOverlayCalls": sum(e["callCount"] for e in toaster_overlay),
         },
         "componentLibraryToasts": cl,
         "baseNotificationConsumers": bn_consumers,
         "baseNotificationProducers": bn_producers,
         "mmdsToasts": mmds,
+        "toastService": toast_service,
+        "toasterOverlay": toaster_overlay,
     }
 
 
