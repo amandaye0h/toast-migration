@@ -776,10 +776,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       gap: 1rem;
     }
 
-    .summary {
-      margin-bottom: 1rem;
-    }
-
     .summary-title {
       margin: 0;
       font-size: 0.75rem;
@@ -1194,7 +1190,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
 
     function ownerLabel(owner) {
-      return String(owner).replace(/^@MetaMask\//, '').replace(/^metamask-/, '');
+      return String(owner).replace(/^@MetaMask\//, '').replace(/^metamask-/, '').replace(/^design-system-engineers$/, 'design-system');
     }
 
     const OWNER_COLORS = {
@@ -1203,7 +1199,7 @@ TEMPLATE = r"""<!DOCTYPE html>
       'confirmations': 'oklch(0.80 0.09 200)',
       'core-platform': 'oklch(0.76 0.08 260)',
       'delegation': 'oklch(0.76 0.10 310)',
-      'design-system-engineers': 'oklch(0.80 0.10 190)',
+      'design-system': 'oklch(0.80 0.10 190)',
       'earn': 'oklch(0.80 0.10 130)',
       'engagement': 'oklch(0.78 0.12 20)',
       'assets': 'oklch(0.78 0.11 145)',
