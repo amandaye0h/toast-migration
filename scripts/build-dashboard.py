@@ -866,11 +866,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       white-space: nowrap;
     }
 
-    .status-table th:not(:first-child),
-    .status-table td:not(:first-child) {
-      text-align: right;
-    }
-
     .status-owner {
       display: flex;
       align-items: center;
@@ -1018,11 +1013,10 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     <section id="panel-mmds" data-panel="mmds" hidden>
       <div class="list" style="gap: 1.5rem;">
-        <div>
-          <p class="note" style="margin-bottom: 0.75rem;">
+        <div class="list">
+          <p class="note">
             Files that import <code>toast</code> / <code>Toaster</code> from <code>@metamask/design-system-react-native</code>.
           </p>
-          <p class="section-label" id="mmds-count" style="margin-bottom: 0.75rem;"></p>
           <div class="list" id="mmds-list"></div>
         </div>
       </div>
@@ -1566,18 +1560,18 @@ TEMPLATE = r"""<!DOCTYPE html>
         .sort((a, b) => b.value - a.value);
 
       document.getElementById('summary-charts').innerHTML = [
-        chartCard('Call', 'Total toast / notification call sites', circleChart(systemRows, { unit: 'calls' })),
-        chartCard('Files', 'Files that produce or host toast usage', circleChart(fileRows, { unit: 'files' })),
+        chartCard('Calls', 'Adoption rate', circleChart(systemRows, { unit: 'calls' })),
+        chartCard('Files', 'Adoption rate', circleChart(fileRows, { unit: 'files' })),
       ].join('');
 
       const charts = [];
       if (mmdsAreaCalls.length) {
-        charts.push(chartCard('MMDS calls by area', 'Design-system toast call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
+        charts.push(chartCard('MMDS', 'Call sites', barChart(mmdsAreaCalls, { fillClass: 'mmds' })));
       }
       charts.push(
-        chartCard('ToastService calls by area', 'ToastService call sites', barChart(tsAreaCalls, { fillClass: 'ts' })),
-        chartCard('ToasterOverlay calls by area', 'ToasterOverlay call sites', barChart(toAreaCalls, { fillClass: 'to' })),
-        chartCard('BaseNotification calls by area', 'BaseNotification consumer call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
+        chartCard('ToastService', 'Call sites', barChart(tsAreaCalls, { fillClass: 'ts' })),
+        chartCard('ToasterOverlay', 'Call sites', barChart(toAreaCalls, { fillClass: 'to' })),
+        chartCard('BaseNotification', 'Call sites', barChart(bnAreaCalls, { fillClass: 'bn' })),
       );
       document.getElementById('overview-charts').innerHTML = charts.join('');
 
@@ -1629,8 +1623,6 @@ TEMPLATE = r"""<!DOCTYPE html>
       }).join('');
 
       document.getElementById('mmds-list').innerHTML = cards || '<p class="empty">No MMDS toast usages found.</p>';
-      document.getElementById('mmds-count').textContent =
-        `${entries.length} files · ${s.mmdsToastCalls ?? 0} calls`;
     }
 
     document.getElementById('stat-prs-merged').textContent =
