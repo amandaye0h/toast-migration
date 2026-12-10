@@ -953,7 +953,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="stat-label">Lines deleted</span>
         </div>
         <div class="stat">
-          <span class="stat-value">142</span>
+          <span class="stat-value">138</span>
           <span class="stat-label">Call sites QA’d</span>
         </div>
       </div>
