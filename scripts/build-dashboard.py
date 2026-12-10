@@ -794,7 +794,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .stat {
       display: flex;
       flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.5rem;
       padding: 1.25rem 1.5rem;
       border-radius: 0.75rem;
       background: var(--card);
@@ -938,19 +938,19 @@ TEMPLATE = r"""<!DOCTYPE html>
       <div class="summary-stats">
         <div class="stat">
           <span class="stat-value">4</span>
-          <span class="stat-label">Components deleted 🗑️</span>
+          <span class="stat-label">Components deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value" id="stat-prs-merged">0</span>
-          <span class="stat-label">PRs merged 🟢</span>
+          <span class="stat-label">PRs merged</span>
         </div>
         <div class="stat">
           <span class="stat-value">−6,456</span>
-          <span class="stat-label">Lines deleted 📉</span>
+          <span class="stat-label">Lines deleted</span>
         </div>
         <div class="stat">
           <span class="stat-value">142</span>
-          <span class="stat-label">Call sites QA’d 🐞</span>
+          <span class="stat-label">Call sites QA’d</span>
         </div>
       </div>
     </section>
