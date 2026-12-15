@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PR_STORE = ROOT / "data" / "toast-prs.json"
 # Tracked PRs whose titles don't follow the "migrate ... toast" pattern.
-EXTRA_TRACKED_PRS = (41799, 37361, 39451, 40017, 41209, 41210, 41313, 41362, 41634, 41642)
+EXTRA_TRACKED_PRS = (41799, 37361, 39451, 40017, 41209, 41210, 41313, 41362, 41634, 41642, 41998)
 # Tracked PRs that live in a different repo than the metamask-mobile default.
 EXTRA_TRACKED_PRS_BY_REPO = (("MetaMask/metamask-design-system", 1775),)
 
@@ -950,7 +950,7 @@ TEMPLATE = r"""<!DOCTYPE html>
           <span class="stat-label">PRs merged</span>
         </div>
         <div class="stat">
-          <span class="stat-value">−6,456</span>
+          <span class="stat-value">8,059</span>
           <span class="stat-label">Lines deleted</span>
         </div>
         <div class="stat">

@@ -685,5 +685,19 @@
     "systems": [
       "cl"
     ]
+  },
+  {
+    "number": 41998,
+    "url": "https://github.com/MetaMask/metamask-mobile/pull/41998",
+    "title": "chore: upgrade design-system-react-native to 0.63.0 and use design-system Toaster",
+    "draft": false,
+    "state": "MERGED",
+    "owners": [
+      "@MetaMask/social-ai",
+      "@MetaMask/predict"
+    ],
+    "systems": [
+      "cl"
+    ]
   }
 ]
