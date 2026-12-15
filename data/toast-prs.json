@@ -3,8 +3,8 @@
     "number": 1775,
     "url": "https://github.com/MetaMask/metamask-design-system/pull/1775",
     "title": "feat(toaster): internalize iOS overlay and stable test ID",
-    "draft": true,
-    "state": "OPEN",
+    "draft": false,
+    "state": "MERGED",
     "owners": [
       "@MetaMask/design-system-engineers"
     ],

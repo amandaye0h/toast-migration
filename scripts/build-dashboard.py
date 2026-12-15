@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PR_STORE = ROOT / "data" / "toast-prs.json"
 # Tracked PRs whose titles don't follow the "migrate ... toast" pattern.
 EXTRA_TRACKED_PRS = (41799, 37361, 39451, 40017, 41209, 41210, 41313, 41362, 41634, 41642)
+# Tracked PRs that live in a different repo than the metamask-mobile default.
+EXTRA_TRACKED_PRS_BY_REPO = (("MetaMask/metamask-design-system", 1775),)
 
 
 def _load_scan_toasts():
@@ -1845,6 +1847,13 @@ def fetch_toast_prs(author: str = "amandaye0h", repo: str = "MetaMask/metamask-m
             prs.append(_fetch_pr(number, repo))
         except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
             print(f"Skipping PR #{number}: {exc}")
+    for other_repo, number in EXTRA_TRACKED_PRS_BY_REPO:
+        if number in seen:
+            continue
+        try:
+            prs.append(_fetch_pr(number, other_repo))
+        except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            print(f"Skipping PR #{other_repo}#{number}: {exc}")
     return prs
 
 
