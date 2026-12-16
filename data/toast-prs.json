@@ -693,8 +693,7 @@
     "draft": false,
     "state": "MERGED",
     "owners": [
-      "@MetaMask/social-ai",
-      "@MetaMask/predict"
+      "@MetaMask/social-ai"
     ],
     "systems": [
       "cl"
